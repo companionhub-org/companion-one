@@ -1,0 +1,2130 @@
+{
+  "scope": "independent Node V3 simulated devices, local disk, no physical robot or network",
+  "node": "v22.16.0",
+  "platform": "linux",
+  "stages": [
+    {
+      "stage": "source training",
+      "training": [
+        {
+          "goal": "g3",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 0.9953896791032291,
+            "failureRisk": 0.33230724070640205,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g4",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 1.9816223835965883,
+            "failureRisk": 0.49769219496063677,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g5",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 2.958782352030834,
+            "failureRisk": 0.5966751799096577,
+            "multiplier": 4.580051079457946,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g6",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 2.9451414159242693,
+            "failureRisk": 0.5955626276814592,
+            "multiplier": 4.5733757660887555,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g7",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 2.931563368910488,
+            "failureRisk": 0.5944490924301248,
+            "multiplier": 4.5666945545807485,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g8",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 2.918047921050592,
+            "failureRisk": 0.5933345847567991,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": true,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g9",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 3.886593348817483,
+            "failureRisk": 0.6602449190070576,
+            "multiplier": 4.961469514042346,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g10",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 3.8686749062841783,
+            "failureRisk": 0.6592075669656876,
+            "multiplier": 4.955245401794126,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g11",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 3.8508390735209233,
+            "failureRisk": 0.6581686874535009,
+            "multiplier": 4.949012124721005,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g12",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 3.8330854696701677,
+            "failureRisk": 0.6571282882105463,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": true,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g13",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 4.793213113150471,
+            "failureRisk": 0.7055885091948094,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g14",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 4.771114862572237,
+            "failureRisk": 0.7046276661092953,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g15",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 4.7491184920204255,
+            "failureRisk": 0.7036650041980108,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g16",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 4.727223531795422,
+            "failureRisk": 0.7027005285988732,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": true,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g17",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 5.679125653447956,
+            "failureRisk": 0.7395536822474064,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g18",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 5.6529430617724765,
+            "failureRisk": 0.7386626316364119,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g19",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 5.6268811802465315,
+            "failureRisk": 0.7377696134587806,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g20",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 5.6009394523575935,
+            "failureRisk": 0.7368746307563787,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": true,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g21",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 6.54480392336055,
+            "failureRisk": 0.7659396262408993,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g22",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 6.514630277067412,
+            "failureRisk": 0.7651101768462419,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g23",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 6.484595740966312,
+            "failureRisk": 0.7642786926967695,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g24",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 6.454699673714623,
+            "failureRisk": 0.7634451752061717,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": true,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g25",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.390710074262552,
+            "failureRisk": 0.787023560073325,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g26",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.356636529165204,
+            "failureRisk": 0.7862479755662327,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g27",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.322720074044845,
+            "failureRisk": 0.7854703365417836,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g28",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.288959984666272,
+            "failureRisk": 0.7846906431611833,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": true,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g29",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.9631174328258325,
+            "failureRisk": 0.7992596179374009,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g30",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.926404906121834,
+            "failureRisk": 0.7985171853339816,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g31",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.889861635946874,
+            "failureRisk": 0.7977727016189426,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g32",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.8534868419740365,
+            "failureRisk": 0.7970261662622445,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": true,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g33",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.9631174328258325,
+            "failureRisk": 0.7992596179374009,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g34",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.926404906121834,
+            "failureRisk": 0.7985171853339816,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g35",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.889861635946874,
+            "failureRisk": 0.7977727016189426,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g36",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.8534868419740365,
+            "failureRisk": 0.7970261662622445,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": true,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g37",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.9631174328258325,
+            "failureRisk": 0.7992596179374009,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g38",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.926404906121834,
+            "failureRisk": 0.7985171853339816,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g39",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.889861635946874,
+            "failureRisk": 0.7977727016189426,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g40",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.8534868419740365,
+            "failureRisk": 0.7970261662622445,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": true,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g41",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.9631174328258325,
+            "failureRisk": 0.7992596179374009,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g42",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 7.926404906121834,
+            "failureRisk": 0.7985171853339816,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        }
+      ],
+      "bytes": 34360,
+      "gzipBytes": 2960,
+      "learning": {
+        "schema": 1,
+        "enabled": true,
+        "transfer": false,
+        "crossBody": true,
+        "records": [
+          {
+            "key": "[\"learning-source\",\"learning-source-room\",\"[\\\"inspect\\\",\\\"perception.inspect\\\",2,[],[[\\\"inspected\\\",true]]]\"]",
+            "device": "learning-source",
+            "environment": "learning-source-room",
+            "action": "inspect",
+            "capability": "perception.inspect",
+            "signature": "[\"inspect\",\"perception.inspect\",2,[],[[\"inspected\",true]]]",
+            "success": 1,
+            "failure": 0,
+            "at": 2
+          },
+          {
+            "key": "[\"learning-source\",\"learning-source-room\",\"[\\\"speak\\\",\\\"communication.speech\\\",1,[[\\\"userNear\\\",true]],[[\\\"delivered\\\",true]]]\"]",
+            "device": "learning-source",
+            "environment": "learning-source-room",
+            "action": "speak",
+            "capability": "communication.speech",
+            "signature": "[\"speak\",\"communication.speech\",1,[[\"userNear\",true]],[[\"delivered\",true]]]",
+            "success": 0,
+            "failure": 8,
+            "at": 102
+          },
+          {
+            "key": "[\"learning-source\",\"learning-source-room\",\"[\\\"notify\\\",\\\"communication.notification\\\",3,[],[[\\\"delivered\\\",true]]]\"]",
+            "device": "learning-source",
+            "environment": "learning-source-room",
+            "action": "notify",
+            "capability": "communication.notification",
+            "signature": "[\"notify\",\"communication.notification\",3,[],[[\"delivered\",true]]]",
+            "success": 8,
+            "failure": 0,
+            "at": 106
+          }
+        ]
+      },
+      "completed": 41,
+      "pending": [
+        "g43",
+        "g44"
+      ]
+    },
+    {
+      "stage": "matched",
+      "before": {
+        "action": "speak",
+        "capability": "communication.speech",
+        "evidence": 0,
+        "failureRisk": 0.75,
+        "multiplier": 5,
+        "known": true,
+        "source": "cross-body",
+        "transferEvidence": 7.926404906121834,
+        "probe": false,
+        "priorWeight": 6
+      },
+      "explored": [
+        {
+          "action": "explore",
+          "status": "succeeded"
+        }
+      ],
+      "trials": [
+        {
+          "goal": "g44",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 0,
+            "failureRisk": 0.75,
+            "multiplier": 1,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.8534868419740365,
+            "probe": true,
+            "priorWeight": 6
+          }
+        },
+        {
+          "goal": "g45",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 0.9953896791032291,
+            "failureRisk": 0.6671781385276161,
+            "multiplier": 5,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.781239579298284,
+            "probe": false,
+            "priorWeight": 3.013830962690313
+          }
+        },
+        {
+          "goal": "g46",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 0.9908006132652293,
+            "failureRisk": 0.6676856959335346,
+            "multiplier": 5,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.745365567863064,
+            "probe": false,
+            "priorWeight": 3.027598160204312
+          }
+        },
+        {
+          "goal": "g47",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 0.9862327044933592,
+            "failureRisk": 0.6681893782937574,
+            "multiplier": 5,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.709656947132415,
+            "probe": false,
+            "priorWeight": 3.041301886519922
+          }
+        },
+        {
+          "goal": "g48",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 0.9816858552467546,
+            "failureRisk": 0.6686892245002708,
+            "multiplier": 1,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.674112954602115,
+            "probe": true,
+            "priorWeight": 3.0549424342597367
+          }
+        },
+        {
+          "goal": "g49",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 1.9680446265155147,
+            "failureRisk": 0.5078632075048201,
+            "multiplier": 4.047179245028921,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.6035158216864165,
+            "probe": false,
+            "priorWeight": 0.09586612045345588
+          }
+        },
+        {
+          "goal": "g50",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 1.9589713092481122,
+            "failureRisk": 0.5100509833442796,
+            "multiplier": 4.060305900065678,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.568461173804767,
+            "probe": false,
+            "priorWeight": 0.12308607225566326
+          }
+        },
+        {
+          "goal": "g51",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 1.9499398228849112,
+            "failureRisk": 0.5122094408920072,
+            "multiplier": 4.073256645352043,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.533568139098776,
+            "probe": false,
+            "priorWeight": 0.15018053134526643
+          }
+        },
+        {
+          "goal": "g52",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 1.9409499745720191,
+            "failureRisk": 0.5143391429782546,
+            "multiplier": 1,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.49883597247984,
+            "probe": true,
+            "priorWeight": 0.17715007628394264
+          }
+        },
+        {
+          "goal": "g53",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 2.9184841042263168,
+            "failureRisk": 0.5933706488384387,
+            "multiplier": 4.560223893030632,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 7.429851280308388,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g54",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 2.905028955973708,
+            "failureRisk": 0.5922552103256696,
+            "multiplier": 4.553531261954018,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 7.395597281690883,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g55",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 2.891635840272258,
+            "failureRisk": 0.5911388203647056,
+            "multiplier": 4.5468329221882335,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 7.3615012049990005,
+            "probe": false,
+            "priorWeight": 0
+          }
+        }
+      ],
+      "completed": 12,
+      "failed": 3,
+      "firstAction": {
+        "action": "notify",
+        "status": "succeeded"
+      },
+      "lastAction": {
+        "action": "notify",
+        "status": "succeeded"
+      },
+      "duplicateSuccessfulReceipts": 0,
+      "restarts": 1,
+      "receipts": [
+        {
+          "body": "target",
+          "goal": "g43",
+          "action": "explore",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g44",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g45",
+          "action": "speak",
+          "success": false
+        },
+        {
+          "body": "target",
+          "goal": "g45",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g46",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g47",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g48",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g49",
+          "action": "speak",
+          "success": false
+        },
+        {
+          "body": "target",
+          "goal": "g49",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g50",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g51",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g52",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g53",
+          "action": "speak",
+          "success": false
+        },
+        {
+          "body": "target",
+          "goal": "g53",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g54",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g55",
+          "action": "notify",
+          "success": true
+        }
+      ]
+    },
+    {
+      "stage": "shifted",
+      "before": {
+        "action": "speak",
+        "capability": "communication.speech",
+        "evidence": 0,
+        "failureRisk": 0.75,
+        "multiplier": 5,
+        "known": true,
+        "source": "cross-body",
+        "transferEvidence": 7.926404906121834,
+        "probe": false,
+        "priorWeight": 6
+      },
+      "explored": [
+        {
+          "action": "explore",
+          "status": "succeeded"
+        }
+      ],
+      "trials": [
+        {
+          "goal": "g44",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 0,
+            "failureRisk": 0.75,
+            "multiplier": 1,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.8534868419740365,
+            "probe": true,
+            "priorWeight": 6
+          }
+        },
+        {
+          "goal": "g45",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 1,
+            "failureRisk": 0.5,
+            "multiplier": 4,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.817279747473967,
+            "probe": false,
+            "priorWeight": 3
+          }
+        },
+        {
+          "goal": "g46",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 0.9953896791032291,
+            "failureRisk": 0.5015344155828483,
+            "multiplier": 4.009206493497089,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.781239579298284,
+            "probe": false,
+            "priorWeight": 3.013830962690313
+          }
+        },
+        {
+          "goal": "g47",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 0.9908006132652293,
+            "failureRisk": 0.5030570878006035,
+            "multiplier": 4.018342526803622,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.745365567863064,
+            "probe": false,
+            "priorWeight": 3.027598160204312
+          }
+        },
+        {
+          "goal": "g48",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 0.9862327044933592,
+            "failureRisk": 0.5045681348812721,
+            "multiplier": 4.027408809287632,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.709656947132415,
+            "probe": false,
+            "priorWeight": 3.041301886519922
+          }
+        },
+        {
+          "goal": "g49",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 0.9816858552467546,
+            "failureRisk": 0.5060676735008122,
+            "multiplier": 1,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.674112954602115,
+            "probe": true,
+            "priorWeight": 3.0549424342597367
+          }
+        },
+        {
+          "goal": "g50",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 1.977159968434246,
+            "failureRisk": 0.016936607351058012,
+            "multiplier": 1.1016196441063482,
+            "known": true,
+            "source": "cross-body",
+            "transferEvidence": 7.638732831283332,
+            "probe": false,
+            "priorWeight": 0.06852009469726195
+          }
+        },
+        {
+          "goal": "g51",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 2.968044626515515,
+            "failureRisk": 0,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 7.6035158216864165,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g52",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 3.954360988351342,
+            "failureRisk": 0,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 7.568461173804767,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g53",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 4.93613011525337,
+            "failureRisk": 0,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 7.533568139098776,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g54",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 5.913372971433837,
+            "failureRisk": 0,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 7.49883597247984,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g55",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 6.886110424453236,
+            "failureRisk": 0,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 7.464263932294459,
+            "probe": false,
+            "priorWeight": 0
+          }
+        }
+      ],
+      "completed": 12,
+      "failed": 0,
+      "firstAction": {
+        "action": "notify",
+        "status": "succeeded"
+      },
+      "lastAction": {
+        "action": "speak",
+        "status": "succeeded"
+      },
+      "duplicateSuccessfulReceipts": 0,
+      "restarts": 1,
+      "receipts": [
+        {
+          "body": "target",
+          "goal": "g43",
+          "action": "explore",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g44",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g45",
+          "action": "speak",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g46",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g47",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g48",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g49",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g50",
+          "action": "speak",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g51",
+          "action": "speak",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g52",
+          "action": "speak",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g53",
+          "action": "speak",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g54",
+          "action": "speak",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g55",
+          "action": "speak",
+          "success": true
+        }
+      ]
+    },
+    {
+      "stage": "no-prior",
+      "before": {
+        "action": "speak",
+        "capability": "communication.speech",
+        "evidence": 0,
+        "failureRisk": 0,
+        "multiplier": 1,
+        "known": false,
+        "source": "none",
+        "transferEvidence": 0,
+        "probe": false,
+        "priorWeight": 0
+      },
+      "explored": [
+        {
+          "action": "explore",
+          "status": "succeeded"
+        }
+      ],
+      "trials": [
+        {
+          "goal": "g44",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 0.9953896791032291,
+            "failureRisk": 0.33230724070640205,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g45",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 1.9816223835965883,
+            "failureRisk": 0.49769219496063677,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g46",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 2.958782352030834,
+            "failureRisk": 0.5966751799096577,
+            "multiplier": 4.580051079457946,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g47",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 2.9451414159242693,
+            "failureRisk": 0.5955626276814592,
+            "multiplier": 4.5733757660887555,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g48",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 2.931563368910488,
+            "failureRisk": 0.5944490924301248,
+            "multiplier": 4.5666945545807485,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g49",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 2.918047921050592,
+            "failureRisk": 0.5933345847567991,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": true,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g50",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 3.886593348817483,
+            "failureRisk": 0.6602449190070576,
+            "multiplier": 4.961469514042346,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g51",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 3.8686749062841783,
+            "failureRisk": 0.6592075669656876,
+            "multiplier": 4.955245401794126,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g52",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 3.8508390735209233,
+            "failureRisk": 0.6581686874535009,
+            "multiplier": 4.949012124721005,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g53",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 3.8330854696701677,
+            "failureRisk": 0.6571282882105463,
+            "multiplier": 1,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": true,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g54",
+          "actions": [
+            {
+              "action": "speak",
+              "status": "failed"
+            },
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 4.793213113150471,
+            "failureRisk": 0.7055885091948094,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        },
+        {
+          "goal": "g55",
+          "actions": [
+            {
+              "action": "notify",
+              "status": "succeeded"
+            }
+          ],
+          "estimate": {
+            "action": "speak",
+            "capability": "communication.speech",
+            "evidence": 4.771114862572237,
+            "failureRisk": 0.7046276661092953,
+            "multiplier": 5,
+            "known": true,
+            "source": "local",
+            "transferEvidence": 0,
+            "probe": false,
+            "priorWeight": 0
+          }
+        }
+      ],
+      "completed": 12,
+      "failed": 5,
+      "firstAction": {
+        "action": "speak",
+        "status": "failed"
+      },
+      "lastAction": {
+        "action": "notify",
+        "status": "succeeded"
+      },
+      "duplicateSuccessfulReceipts": 0,
+      "restarts": 1,
+      "receipts": [
+        {
+          "body": "target",
+          "goal": "g43",
+          "action": "explore",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g44",
+          "action": "speak",
+          "success": false
+        },
+        {
+          "body": "target",
+          "goal": "g44",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g45",
+          "action": "speak",
+          "success": false
+        },
+        {
+          "body": "target",
+          "goal": "g45",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g46",
+          "action": "speak",
+          "success": false
+        },
+        {
+          "body": "target",
+          "goal": "g46",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g47",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g48",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g49",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g50",
+          "action": "speak",
+          "success": false
+        },
+        {
+          "body": "target",
+          "goal": "g50",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g51",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g52",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g53",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g54",
+          "action": "speak",
+          "success": false
+        },
+        {
+          "body": "target",
+          "goal": "g54",
+          "action": "notify",
+          "success": true
+        },
+        {
+          "body": "target",
+          "goal": "g55",
+          "action": "notify",
+          "success": true
+        }
+      ]
+    }
+  ],
+  "result": "PASS"
+}

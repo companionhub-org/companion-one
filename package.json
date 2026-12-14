@@ -1,0 +1,39 @@
+{
+  "name": "companion-one-development",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "demo:device": "node examples/external-device.mjs",
+    "serve": "node server/language-server.mjs",
+    "headless": "node tools/headless.mjs",
+    "live": "node server/runtime-server.mjs",
+    "recover": "node tools/recover-state.mjs",
+    "physics:install": "npm install --no-save --package-lock=false @dimforge/rapier3d-compat@0.19.3",
+    "physics:qualify": "node --test qualification/rapier-props.test.mjs",
+    "demo:engineering": "node examples/engineering-preview.mjs",
+    "qualify:engineering": "node --test tests/portable-checkpoint.test.mjs",
+    "bench:engineering": "node benchmarks/engineering-qualification.mjs",
+    "check:adapter": "node tools/check-adapter.mjs",
+    "demo:ecosystem": "node release/demo-server.mjs",
+    "qualify:release": "node release/qualify.mjs",
+    "transfer": "node release/transfer.mjs",
+    "test:ecosystem": "node --test tests/ecosystem.test.mjs",
+    "test:continuity": "node --test tests/continuity.test.mjs",
+    "demo:continuity": "node examples/continuity-mission.mjs",
+    "bench:continuity": "node benchmarks/continuity.mjs",
+    "bench:continuity:memory": "node benchmarks/continuity-memory.mjs",
+    "bench:continuity:migration": "node benchmarks/continuity-migration.mjs",
+    "reconcile:portable": "node tools/reconcile-portable.mjs",
+    "test:intelligence": "node --test tests/intelligence.test.mjs",
+    "demo:intelligence": "node examples/intelligence-mission.mjs",
+    "bench:intelligence": "node benchmarks/intelligence.mjs",
+    "bench:intelligence:scale": "node benchmarks/intelligence-scale.mjs",
+    "test:learning-lab": "node tools/learning-lab-smoke.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

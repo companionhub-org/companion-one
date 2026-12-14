@@ -1,0 +1,10 @@
+{
+  "human":{"name":"Virtual Human","environment":"social-room","actions":["find","approach","speak"],"goal":{"delivered":true},"description":"Locate a visitor, walk to them and speak in a simulated room."},
+  "mobile":{"name":"Mobile Robot","environment":"warehouse","actions":["find","approach","inspect","dock"],"goal":{"inspected":true},"description":"Navigate a warehouse and inspect a shelf; docking restores charge."},
+  "arm":{"name":"Robotic Arm","environment":"workbench","actions":["scan_target","pick_object","place_object"],"goal":{"objectPlaced":true,"objectHeld":false},"description":"Scan a workpiece, grasp it and place it in a tray without moving the base."},
+  "drone":{"name":"Virtual Drone","environment":"airspace","actions":["explore","scan_target","dock"],"goal":{"explored":true},"description":"Survey aerial waypoints under a finite battery budget."},
+  "desktop":{"name":"Desktop Assistant","environment":"desktop","actions":["inspect","notify"],"goal":{"delivered":true},"description":"Inspect a synthetic document and write a simulated desktop notification."},
+  "terminal":{"name":"Terminal Agent","environment":"terminal","actions":["notify"],"goal":{"delivered":true},"description":"Append a message to an in-memory terminal inbox; no system commands."},
+  "game":{"name":"Game Character","environment":"game-map","actions":["find","approach","signal","search_target","pick_object","place_object"],"goal":{"delivered":true},"description":"Navigate to an NPC and signal; optionally find and carry a game item."},
+  "explorer":{"name":"Exploration Agent","environment":"field-grid","actions":["explore","search_target","inspect"],"goal":{"targetObserved":true},"description":"Search a small grid for a target and inspect a site; no communication."}
+}

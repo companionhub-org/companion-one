@@ -1,0 +1,91 @@
+{
+  "platform": "linux",
+  "arch": "x64",
+  "node": "v22.16.0",
+  "results": [
+    {
+      "injectedPerRpcMs": 0,
+      "ticks": 100,
+      "paceMs": 0,
+      "wallSeconds": 0.801,
+      "simulatedSeconds": 25,
+      "completedGoals": 4,
+      "receipts": 4,
+      "tickLatencyMs": {
+        "n": 100,
+        "p50": 5.946,
+        "p95": 17.845,
+        "max": 32.878
+      },
+      "hostRssMiB": {
+        "first": 31.48,
+        "max": 35.36,
+        "last": 35.36
+      },
+      "checkpointBytes": 3021
+    },
+    {
+      "injectedPerRpcMs": 5,
+      "ticks": 100,
+      "paceMs": 0,
+      "wallSeconds": 1.257,
+      "simulatedSeconds": 25,
+      "completedGoals": 4,
+      "receipts": 4,
+      "tickLatencyMs": {
+        "n": 100,
+        "p50": 11.063,
+        "p95": 20.733,
+        "max": 29.414
+      },
+      "hostRssMiB": {
+        "first": 35.61,
+        "max": 35.98,
+        "last": 35.98
+      },
+      "checkpointBytes": 3021
+    },
+    {
+      "injectedPerRpcMs": 20,
+      "ticks": 100,
+      "paceMs": 0,
+      "wallSeconds": 2.929,
+      "simulatedSeconds": 25,
+      "completedGoals": 4,
+      "receipts": 4,
+      "tickLatencyMs": {
+        "n": 100,
+        "p50": 27.052,
+        "p95": 43.87,
+        "max": 49.976
+      },
+      "hostRssMiB": {
+        "first": 36.11,
+        "max": 36.36,
+        "last": 36.36
+      },
+      "checkpointBytes": 3021
+    },
+    {
+      "injectedPerRpcMs": 0,
+      "ticks": 1200,
+      "paceMs": 25,
+      "wallSeconds": 36.683,
+      "simulatedSeconds": 300,
+      "completedGoals": 48,
+      "receipts": 48,
+      "tickLatencyMs": {
+        "n": 1200,
+        "p50": 4.167,
+        "p95": 9.344,
+        "max": 66.164
+      },
+      "hostRssMiB": {
+        "first": 36.96,
+        "max": 42.28,
+        "last": 42.28
+      },
+      "checkpointBytes": 23937
+    }
+  ]
+}

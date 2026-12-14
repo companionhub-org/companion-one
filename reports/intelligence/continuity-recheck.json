@@ -1,0 +1,79 @@
+{
+  "scope": "one host, independent V3 processes and two local directories; no physical network transfer",
+  "node": "v22.16.0",
+  "platform": "linux",
+  "arch": "x64",
+  "rows": [
+    {
+      "stage": "mobile",
+      "steps": 2,
+      "completed": "g2",
+      "blocked": "waiting_dependency",
+      "learningRecords": 1,
+      "experienceEpisodes": 3
+    },
+    {
+      "stage": "local compressed export/import",
+      "exportMs": 6.669097999999998,
+      "importMs": 15.906332999999997,
+      "exportProcessWallMs": 78.68389400000001,
+      "importProcessWallMs": 93.78265099999999,
+      "bytes": 1210,
+      "rawBytes": 3367
+    },
+    {
+      "stage": "canonical restore",
+      "ms": 5.922502000000122
+    },
+    {
+      "stage": "terminal",
+      "steps": 2,
+      "completed": "g3",
+      "searchBlocked": "context_mismatch",
+      "placeBlocked": "waiting_dependency"
+    },
+    {
+      "stage": "restart + exploration",
+      "ms": 948.1362690000001,
+      "steps": 2,
+      "completed": "g4",
+      "placeBlocked": "waiting_dependency"
+    },
+    {
+      "stage": "arm",
+      "migrationMs": 893.6171080000004,
+      "steps": 6,
+      "completed": "g5"
+    }
+  ],
+  "result": "PASS",
+  "final": {
+    "identity": "continuity-multi-mission",
+    "goals": [
+      {
+        "id": "g2",
+        "label": "Survey warehouse",
+        "status": "complete"
+      },
+      {
+        "id": "g3",
+        "label": "Report findings",
+        "status": "complete"
+      },
+      {
+        "id": "g4",
+        "label": "Independent search",
+        "status": "complete"
+      },
+      {
+        "id": "g5",
+        "label": "Place sample",
+        "status": "complete"
+      }
+    ],
+    "fact": "sample shelf verified",
+    "learningRecords": 6,
+    "experienceEpisodes": 15,
+    "terminalReceiptCount": 1
+  }
+}

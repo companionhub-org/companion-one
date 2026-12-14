@@ -1,0 +1,334 @@
+{
+  "scope": "warmed paired synchronous scheduler tick, all goals feasible, 128 unrelated records, learning transfer off; restore and process startup excluded; snapshot and action equality asserted",
+  "node": "v22.16.0",
+  "platform": "linux",
+  "arch": "x64",
+  "summary": [
+    {
+      "goals": 32,
+      "records": 128,
+      "oldMs": 8.396014999999977,
+      "newMs": 1.2478169999999977,
+      "speedup": 6.728562762007564,
+      "oldCalls": 96,
+      "newCalls": 3
+    },
+    {
+      "goals": 256,
+      "records": 128,
+      "oldMs": 51.97339999999997,
+      "newMs": 3.440063000000009,
+      "speedup": 15.108269819477094,
+      "oldCalls": 768,
+      "newCalls": 3
+    },
+    {
+      "goals": 1000,
+      "records": 128,
+      "oldMs": 197.7664950000003,
+      "newMs": 7.514132000000245,
+      "speedup": 26.319273470308193,
+      "oldCalls": 3000,
+      "newCalls": 3
+    }
+  ],
+  "rows": [
+    {
+      "goals": 32,
+      "trial": 1,
+      "order": "old",
+      "oldMs": 7.80271399999998,
+      "newMs": 1.3369690000000105,
+      "oldCalls": 96,
+      "newCalls": 3
+    },
+    {
+      "goals": 32,
+      "trial": 2,
+      "order": "new",
+      "oldMs": 16.644158000000004,
+      "newMs": 1.466826999999995,
+      "oldCalls": 96,
+      "newCalls": 3
+    },
+    {
+      "goals": 32,
+      "trial": 3,
+      "order": "old",
+      "oldMs": 7.975676000000021,
+      "newMs": 1.2439469999999915,
+      "oldCalls": 96,
+      "newCalls": 3
+    },
+    {
+      "goals": 32,
+      "trial": 4,
+      "order": "new",
+      "oldMs": 7.447706000000011,
+      "newMs": 1.2478169999999977,
+      "oldCalls": 96,
+      "newCalls": 3
+    },
+    {
+      "goals": 32,
+      "trial": 5,
+      "order": "old",
+      "oldMs": 8.963021999999995,
+      "newMs": 1.9524370000000033,
+      "oldCalls": 96,
+      "newCalls": 3
+    },
+    {
+      "goals": 32,
+      "trial": 6,
+      "order": "new",
+      "oldMs": 9.687522999999999,
+      "newMs": 1.1858159999999884,
+      "oldCalls": 96,
+      "newCalls": 3
+    },
+    {
+      "goals": 32,
+      "trial": 7,
+      "order": "old",
+      "oldMs": 9.110201000000018,
+      "newMs": 1.1027129999999943,
+      "oldCalls": 96,
+      "newCalls": 3
+    },
+    {
+      "goals": 32,
+      "trial": 8,
+      "order": "new",
+      "oldMs": 7.838659000000007,
+      "newMs": 1.3036260000000084,
+      "oldCalls": 96,
+      "newCalls": 3
+    },
+    {
+      "goals": 32,
+      "trial": 9,
+      "order": "old",
+      "oldMs": 8.396014999999977,
+      "newMs": 1.4860630000000015,
+      "oldCalls": 96,
+      "newCalls": 3
+    },
+    {
+      "goals": 32,
+      "trial": 10,
+      "order": "new",
+      "oldMs": 7.425294000000008,
+      "newMs": 1.008453999999972,
+      "oldCalls": 96,
+      "newCalls": 3
+    },
+    {
+      "goals": 32,
+      "trial": 11,
+      "order": "old",
+      "oldMs": 17.386181999999962,
+      "newMs": 0.9138540000000148,
+      "oldCalls": 96,
+      "newCalls": 3
+    },
+    {
+      "goals": 256,
+      "trial": 1,
+      "order": "old",
+      "oldMs": 50.492434,
+      "newMs": 3.440063000000009,
+      "oldCalls": 768,
+      "newCalls": 3
+    },
+    {
+      "goals": 256,
+      "trial": 2,
+      "order": "new",
+      "oldMs": 51.988162999999986,
+      "newMs": 5.592794000000026,
+      "oldCalls": 768,
+      "newCalls": 3
+    },
+    {
+      "goals": 256,
+      "trial": 3,
+      "order": "old",
+      "oldMs": 47.652410999999915,
+      "newMs": 3.067103999999972,
+      "oldCalls": 768,
+      "newCalls": 3
+    },
+    {
+      "goals": 256,
+      "trial": 4,
+      "order": "new",
+      "oldMs": 85.29561999999999,
+      "newMs": 3.938430999999923,
+      "oldCalls": 768,
+      "newCalls": 3
+    },
+    {
+      "goals": 256,
+      "trial": 5,
+      "order": "old",
+      "oldMs": 57.607407999999964,
+      "newMs": 5.650652000000036,
+      "oldCalls": 768,
+      "newCalls": 3
+    },
+    {
+      "goals": 256,
+      "trial": 6,
+      "order": "new",
+      "oldMs": 51.97339999999997,
+      "newMs": 2.975074999999947,
+      "oldCalls": 768,
+      "newCalls": 3
+    },
+    {
+      "goals": 256,
+      "trial": 7,
+      "order": "old",
+      "oldMs": 51.033052999999995,
+      "newMs": 2.8828609999999344,
+      "oldCalls": 768,
+      "newCalls": 3
+    },
+    {
+      "goals": 256,
+      "trial": 8,
+      "order": "new",
+      "oldMs": 57.88130100000012,
+      "newMs": 4.623919000000001,
+      "oldCalls": 768,
+      "newCalls": 3
+    },
+    {
+      "goals": 256,
+      "trial": 9,
+      "order": "old",
+      "oldMs": 48.60550399999988,
+      "newMs": 3.032551000000012,
+      "oldCalls": 768,
+      "newCalls": 3
+    },
+    {
+      "goals": 256,
+      "trial": 10,
+      "order": "new",
+      "oldMs": 47.80783199999996,
+      "newMs": 3.7224029999999857,
+      "oldCalls": 768,
+      "newCalls": 3
+    },
+    {
+      "goals": 256,
+      "trial": 11,
+      "order": "old",
+      "oldMs": 66.01609400000007,
+      "newMs": 2.616219000000001,
+      "oldCalls": 768,
+      "newCalls": 3
+    },
+    {
+      "goals": 1000,
+      "trial": 1,
+      "order": "old",
+      "oldMs": 198.31966899999975,
+      "newMs": 6.997748000000229,
+      "oldCalls": 3000,
+      "newCalls": 3
+    },
+    {
+      "goals": 1000,
+      "trial": 2,
+      "order": "new",
+      "oldMs": 201.49633200000017,
+      "newMs": 6.147950000000037,
+      "oldCalls": 3000,
+      "newCalls": 3
+    },
+    {
+      "goals": 1000,
+      "trial": 3,
+      "order": "old",
+      "oldMs": 196.65053499999976,
+      "newMs": 7.041781999999785,
+      "oldCalls": 3000,
+      "newCalls": 3
+    },
+    {
+      "goals": 1000,
+      "trial": 4,
+      "order": "new",
+      "oldMs": 197.7664950000003,
+      "newMs": 7.514132000000245,
+      "oldCalls": 3000,
+      "newCalls": 3
+    },
+    {
+      "goals": 1000,
+      "trial": 5,
+      "order": "old",
+      "oldMs": 193.33397800000012,
+      "newMs": 7.773366000000351,
+      "oldCalls": 3000,
+      "newCalls": 3
+    },
+    {
+      "goals": 1000,
+      "trial": 6,
+      "order": "new",
+      "oldMs": 228.76772400000027,
+      "newMs": 14.865027000000282,
+      "oldCalls": 3000,
+      "newCalls": 3
+    },
+    {
+      "goals": 1000,
+      "trial": 7,
+      "order": "old",
+      "oldMs": 219.59508700000015,
+      "newMs": 8.16242800000009,
+      "oldCalls": 3000,
+      "newCalls": 3
+    },
+    {
+      "goals": 1000,
+      "trial": 8,
+      "order": "new",
+      "oldMs": 189.80846100000008,
+      "newMs": 7.975274999999783,
+      "oldCalls": 3000,
+      "newCalls": 3
+    },
+    {
+      "goals": 1000,
+      "trial": 9,
+      "order": "old",
+      "oldMs": 187.6913669999999,
+      "newMs": 7.240508000000318,
+      "oldCalls": 3000,
+      "newCalls": 3
+    },
+    {
+      "goals": 1000,
+      "trial": 10,
+      "order": "new",
+      "oldMs": 203.63411700000006,
+      "newMs": 10.200178999999935,
+      "oldCalls": 3000,
+      "newCalls": 3
+    },
+    {
+      "goals": 1000,
+      "trial": 11,
+      "order": "old",
+      "oldMs": 196.62534799999958,
+      "newMs": 6.275434000000132,
+      "oldCalls": 3000,
+      "newCalls": 3
+    }
+  ]
+}

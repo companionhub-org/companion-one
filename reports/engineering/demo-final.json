@@ -1,0 +1,65 @@
+{
+  "result": "PASS",
+  "directory": "/tmp/one-preview-4ewuhg",
+  "source": {
+    "device": "mobile",
+    "inspection": "g4",
+    "experienceCount": 7
+  },
+  "handoff": {
+    "device": "terminal-first",
+    "identity": {
+      "id": "6e9900a2-d282-40a3-aa7f-6acbf1c51e5c",
+      "name": "ONE"
+    },
+    "report": "g8",
+    "unsupported": "g9",
+    "excludedDeviceMemory": "m2",
+    "contextualMemory": "m3"
+  },
+  "restart": {
+    "pid": 3292,
+    "identity": {
+      "id": "6e9900a2-d282-40a3-aa7f-6acbf1c51e5c",
+      "name": "ONE"
+    },
+    "device": "terminal-after-restart",
+    "goals": [
+      {
+        "id": "g4",
+        "status": "complete",
+        "reason": null
+      },
+      {
+        "id": "g8",
+        "status": "complete",
+        "reason": null
+      },
+      {
+        "id": "g9",
+        "status": "blocked",
+        "reason": "unreachable"
+      },
+      {
+        "id": "g10",
+        "status": "complete",
+        "reason": null
+      }
+    ],
+    "time": 3.5
+  },
+  "receipts": [
+    {
+      "goal": "g8",
+      "text": "Inspection completed in Virtual One",
+      "device": "terminal-first",
+      "session": "2511a226cb1f486abc1e7546d4cda8d8"
+    },
+    {
+      "goal": "g10",
+      "text": "Same agent, new process",
+      "device": "terminal-after-restart",
+      "session": "041c30b983554feca35d92c7d6ab8565"
+    }
+  ]
+}

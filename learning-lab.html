@@ -1,0 +1,2345 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Companion One | Learning Lab</title><style>
+:root{color-scheme:dark;--bg:#10151a;--surface:#1c242c;--border:#3c4853;--text:#e7eef5;--muted:#aebac5;--accent:#83d5ce}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}main{max-width:1000px;margin:auto;padding:32px 20px}h1{font-size:clamp(28px,5vw,44px);margin:0}h2{font-size:19px;margin:0 0 12px}p{margin:6px 0 15px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel{padding:18px;background:var(--surface);border:1px solid var(--border);border-radius:12px}.buttons{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button{font:inherit;color:var(--text);background:#283a45;border:1px solid #56717d;border-radius:7px;padding:10px 14px;cursor:pointer}button:disabled{opacity:.4;cursor:default}button:focus-visible{outline:2px solid var(--accent)}.value{font-size:25px;color:var(--accent);overflow-wrap:anywhere}dl{margin:0}dt{color:var(--muted);margin-top:10px}dd{margin:0;overflow-wrap:anywhere}ol{padding-left:26px}.ok{color:#a7dfbe}.bad{color:#f4b0a4}footer{margin-top:20px;color:var(--muted)}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style></head><body><main><p class="muted">COMPANION ONE · ENGINEERING LAB</p><h1>Experience across bodies</h1><p>One Intelligence. Many Bodies. Continuous Identity.</p><p class="muted">Train on a synthetic broken speech channel. Transfer the actual agent state into a new body, and observe how its choices change. No external messages, no hardware, no network, no telemetry.</p><section class="panel"><h2>1. Train → 2. Transfer → 3. Evaluate</h2><div class="buttons"><button id="lab-train">Train on 40 messages</button><button id="lab-matched">Transfer: similar environment</button><button id="lab-shifted">Transfer: repaired channel</button><button id="lab-no-prior">Transfer: without learned scores</button></div><div class="buttons"><button id="lab-task">Next evaluation task</button><button id="lab-run">Complete 12 tasks</button><button id="lab-restart">Reload portable state</button><button id="lab-reset">Reset lab</button></div><p id="lab-status" role="alert" class="bad"></p><p id="lab-training" class="muted"></p><p id="lab-count"></p></section><div class="grid" style="margin-top:14px"><section class="panel"><h2>Agent state</h2><div id="lab-mode" class="value"></div><dl><dt>Identity</dt><dd id="lab-identity"></dd><dt>Portable memory</dt><dd id="lab-memory"></dd><dt>Completed goals</dt><dd id="lab-goals"></dd><dt>Pending goals</dt><dd id="lab-pending"></dd><dt>Learned speech cost / evidence</dt><dd id="lab-estimate"></dd></dl></section><section class="panel"><h2>Observed behavior</h2><div class="value" id="lab-errors"></div><p class="muted">Failed action attempts in the current embodiment</p><ol id="lab-log"></ol></section></div><footer>Each transfer option starts a separate experimental branch from the same training snapshot. Reload tests JSON reconstruction in this browser, not a process failure. The independent V3/disk demo is <code>npm run demo:intelligence</code>. Learning is bounded statistical adaptation of action costs; not consciousness or general-purpose skill acquisition.<p id="lab-test"></p></footer></main><script>// Bounded contextual reliability learning; never grants capabilities or changes action effects.
+const LEARN_MAX = 128,
+  LEARN_WEIGHT = 64,
+  LEARN_HALF = 300,
+  LEARN_MIN = 3;
+// Explicit opt-in: only information gathering and ordinary message delivery.
+// Identical action contracts do not imply identical physical dynamics.
+const SHARED_SKILLS = new Set([
+  'communication.speech',
+  'communication.notification',
+  'perception.scanTarget',
+  'perception.inspect',
+]);
+const SHARED_WEIGHT = 8,
+  SHARED_PRIOR = 6,
+  SHARED_MIN = 6,
+  SHARED_PROBE = 8;
+const learnCopy = (x) => JSON.parse(JSON.stringify(x));
+const learnText = (x, n = 300) => typeof x === 'string' && x.length > 0 && x.length <= n;
+const learnAssert = (ok, msg) => {
+  if (!ok) throw Error(msg);
+};
+const learnSorted = (o) => Object.entries(o).sort(([a], [b]) => a.localeCompare(b));
+const learnSignature = (a) =>
+  JSON.stringify([a.id, a.capability, a.cost, learnSorted(a.pre), learnSorted(a.effects)]);
+const learnKey = (m, a) => JSON.stringify([m.id, m.environment, learnSignature(a)]);
+const learnEligible = (a, g) => g.priority < 95 && a.capability !== 'energy.dock';
+const learnWeights = (r, now) => {
+  const d = 2 ** (-Math.max(0, now - r.at) / LEARN_HALF);
+  return { success: r.success * d, failure: r.failure * d };
+};
+class LearningModel {
+  constructor() {
+    this.enabled = true;
+    this.transfer = false;
+    this.crossBody = false;
+    this.records = [];
+  }
+  setEnabled(value) {
+    learnAssert(typeof value === 'boolean', 'Learning setting must be boolean');
+    this.enabled = value;
+  }
+  setTransfer(value) {
+    learnAssert(typeof value === 'boolean', 'Transfer setting must be boolean');
+    this.transfer = value;
+  }
+  setCrossBody(value) {
+    learnAssert(typeof value === 'boolean', 'Cross-body learning setting must be boolean');
+    this.crossBody = value;
+  }
+  clear() {
+    this.records = [];
+  }
+  record(manifest, action, goal, now, status) {
+    if (
+      !this.enabled ||
+      !learnEligible(action, goal) ||
+      !['succeeded', 'failed'].includes(status) ||
+      !manifest.capabilities.includes(action.capability)
+    )
+      return;
+    const signature = learnSignature(action),
+      key = learnKey(manifest, action);
+    if (
+      ![manifest.id, manifest.environment, action.id, action.capability].every((x) =>
+        learnText(x),
+      ) ||
+      !learnText(signature, 4096)
+    )
+      return;
+    let r = this.records.find((x) => x.key === key);
+    if (!r) {
+      r = {
+        key,
+        device: manifest.id,
+        environment: manifest.environment,
+        action: action.id,
+        capability: action.capability,
+        signature,
+        success: 0,
+        failure: 0,
+        at: now,
+      };
+      this.records.push(r);
+    }
+    const w = learnWeights(r, now);
+    w[status === 'succeeded' ? 'success' : 'failure']++;
+    const scale = Math.max(
+      1,
+      (w.success + w.failure) /
+        (this.crossBody && SHARED_SKILLS.has(action.capability) ? SHARED_WEIGHT : LEARN_WEIGHT),
+    );
+    r.success = w.success / scale;
+    r.failure = w.failure / scale;
+    r.at = now;
+    if (this.records.length > LEARN_MAX) {
+      this.records.sort((a, b) => a.at - b.at || a.key.localeCompare(b.key));
+      this.records.shift();
+    }
+  }
+  estimate(manifest, action, now) {
+    const r = this.records.find((x) => x.key === learnKey(manifest, action));
+    const w = r ? learnWeights(r, now) : { success: 0, failure: 0 };
+    const evidence = w.success + w.failure;
+    // Prior: two successful pseudo-observations. No penalty before minimum evidence.
+    let failureRisk = w.failure / (evidence + 2),
+      multiplier = evidence >= LEARN_MIN ? Math.min(4, 1 + 5 * failureRisk) : 1,
+      source = r ? 'local' : 'none',
+      transferEvidence = 0;
+    // Only a weak prior for notification transport on the same device; not physical skills or other bodies.
+    if (
+      this.enabled &&
+      this.transfer &&
+      evidence < 1 &&
+      action.capability === 'communication.notification'
+    ) {
+      const others = this.records.filter(
+        (x) =>
+          x.device === manifest.id &&
+          x.environment !== manifest.environment &&
+          x.signature === learnSignature(action),
+      );
+      const sum = others.reduce(
+        (a, x) => {
+          const v = learnWeights(x, now);
+          return { success: a.success + v.success, failure: a.failure + v.failure };
+        },
+        { success: 0, failure: 0 },
+      );
+      transferEvidence = sum.success + sum.failure;
+      if (transferEvidence >= 6) {
+        failureRisk = sum.failure / (transferEvidence + 2);
+        multiplier = Math.min(1.75, 1 + failureRisk);
+        source = 'transfer';
+      }
+    }
+    let probe = false,
+      priorWeight = 0;
+    if (this.enabled && this.crossBody && SHARED_SKILLS.has(action.capability)) {
+      // Transfer only exact action contracts from other bodies. Treat the prior as
+      // weak, bounded evidence, not as an observed fact about the destination.
+      const signature = learnSignature(action);
+      const foreign = this.records.filter(
+        (x) => x.device !== manifest.id && x.signature === signature,
+      );
+      const aggregate = foreign.reduce(
+        (a, x) => {
+          const v = learnWeights(x, now);
+          return {
+            success: a.success + v.success,
+            failure: a.failure + v.failure,
+            at: Math.max(a.at, x.at),
+          };
+        },
+        { success: 0, failure: 0, at: 0 },
+      );
+      const foreignEvidence = aggregate.success + aggregate.failure;
+      const localWeight = Math.min(evidence, SHARED_WEIGHT),
+        localFailure = evidence ? (w.failure * localWeight) / evidence : 0;
+      if (foreignEvidence >= SHARED_MIN) priorWeight = SHARED_PRIOR * Math.max(0, 1 - evidence / 2);
+      if (priorWeight > 0 || evidence >= 2) {
+        transferEvidence = foreignEvidence;
+        failureRisk =
+          (localFailure + (priorWeight ? (priorWeight * aggregate.failure) / foreignEvidence : 0)) /
+          (localWeight + priorWeight + 2);
+        multiplier = Math.min(5, 1 + 6 * failureRisk);
+        source = priorWeight > 0 ? 'cross-body' : 'local';
+        // Reconsider a previously avoided action after a bounded logical interval.
+        // This never dispatches by itself, grants permission, or repeats a goal.
+        const anchor = r?.at ?? aggregate.at;
+        if (multiplier > 1 && now - anchor >= SHARED_PROBE) {
+          multiplier = 1;
+          probe = true;
+        }
+      }
+    }
+    return {
+      action: action.id,
+      capability: action.capability,
+      evidence,
+      failureRisk,
+      multiplier,
+      known: !!r || source === 'transfer' || source === 'cross-body',
+      source,
+      transferEvidence,
+      ...(this.crossBody ? { probe, priorWeight } : {}),
+    };
+  }
+  costs(actions, baseActions, goal, manifest, now, channel = 'auto', estimates = null) {
+    if (!this.enabled || goal.priority >= 95) return actions;
+    return actions.map((a) => {
+      if (
+        !learnEligible(a, goal) ||
+        !manifest.capabilities.includes(a.capability) ||
+        (channel !== 'auto' && a.capability.startsWith('communication.'))
+      )
+        return a;
+      const base = baseActions.find((b) => b.id === a.id);
+      if (!base) return a;
+      let estimate = estimates?.get(base);
+      if (!estimate) {
+        estimate = this.estimate(manifest, base, now);
+        estimates?.set(base, estimate);
+      }
+      return { ...a, cost: a.cost * estimate.multiplier };
+    });
+  }
+  report(manifest, actions, now) {
+    return actions
+      .filter((a) => manifest.capabilities.includes(a.capability))
+      .map((a) => ({
+        ...this.estimate(manifest, a, now),
+        applied: this.enabled && a.capability !== 'energy.dock',
+      }));
+  }
+  snapshot() {
+    return learnCopy({
+      schema: 1,
+      enabled: this.enabled,
+      transfer: this.transfer,
+      ...(this.crossBody ? { crossBody: true } : {}),
+      records: this.records,
+    });
+  }
+  static restore(state, now) {
+    const m = new LearningModel();
+    if (state === undefined) return m;
+    learnAssert(
+      state &&
+        state.schema === 1 &&
+        typeof state.enabled === 'boolean' &&
+        Array.isArray(state.records) &&
+        state.records.length <= LEARN_MAX,
+      'Invalid learning snapshot',
+    );
+    m.enabled = state.enabled;
+    learnAssert(
+      state.transfer === undefined || typeof state.transfer === 'boolean',
+      'Invalid transfer setting',
+    );
+    m.transfer = state.transfer ?? false;
+    learnAssert(
+      state.crossBody === undefined || typeof state.crossBody === 'boolean',
+      'Invalid cross-body learning setting',
+    );
+    m.crossBody = state.crossBody ?? false;
+    const seen = new Set();
+    for (const r of state.records) {
+      learnAssert(
+        r &&
+          [r.device, r.environment, r.action, r.capability].every((x) => learnText(x)) &&
+          learnText(r.signature, 4096) &&
+          Number.isFinite(r.at) &&
+          r.at >= 0 &&
+          r.at <= now &&
+          [r.success, r.failure].every((v) => Number.isFinite(v) && v >= 0) &&
+          r.success + r.failure > 0 &&
+          r.success + r.failure <= LEARN_WEIGHT + 1e-8,
+        'Invalid learning evidence',
+      );
+      let sig;
+      try {
+        sig = JSON.parse(r.signature);
+      } catch {
+        throw Error('Invalid learning signature');
+      }
+      learnAssert(
+        Array.isArray(sig) &&
+          sig.length === 5 &&
+          sig[0] === r.action &&
+          sig[1] === r.capability &&
+          Number.isFinite(sig[2]) &&
+          sig[2] > 0 &&
+          Array.isArray(sig[3]) &&
+          Array.isArray(sig[4]),
+        'Invalid learning signature',
+      );
+      const key = JSON.stringify([r.device, r.environment, r.signature]);
+      learnAssert(r.key === key && !seen.has(key), 'Invalid or duplicate learning context');
+      seen.add(key);
+      m.records.push({
+        key,
+        device: r.device,
+        environment: r.environment,
+        action: r.action,
+        capability: r.capability,
+        signature: r.signature,
+        success: r.success,
+        failure: r.failure,
+        at: r.at,
+      });
+    }
+    return m;
+  }
+}
+
+// Device-neutral, deterministic model. No claim of felt emotion or machine consciousness.
+const behaviorClamp = (n, min = 0, max = 1) => Math.max(min, Math.min(max, n));
+const behaviorAssert = (ok, message) => {
+  if (!ok) throw Error(message);
+};
+const behaviorCopy = (x) => JSON.parse(JSON.stringify(x));
+const DEFAULT_PERSONALITY = Object.freeze({
+  curiosity: 0.5,
+  sociability: 0.5,
+  caution: 0.5,
+});
+const CHANNEL_CAPS = Object.freeze({
+  speech: 'communication.speech',
+  notification: 'communication.notification',
+  signal: 'communication.confirmedSignal',
+});
+const PROFILE_KEYS = Object.keys(DEFAULT_PERSONALITY);
+const BEHAVIOR_CHANNELS = ['auto', ...Object.keys(CHANNEL_CAPS)];
+const FEEDBACK_KEYS = ['speech', 'notification', 'signal', 'explore', 'inspect', 'social'];
+const emptyFeedback = () => Object.fromEntries(FEEDBACK_KEYS.map((k) => [k, 0]));
+class BehaviorModel {
+  constructor() {
+    this.profile = { ...DEFAULT_PERSONALITY };
+    this.communication = 'auto';
+    this.socialEnabled = false;
+    this.affect = { valence: 0, frustration: 0, at: 0 };
+    this.lastSocialAt = null;
+    this.preferenceEnabled = false;
+    this.feedbackScores = emptyFeedback();
+    this.quiet = false;
+  }
+  setTrait(key, value) {
+    behaviorAssert(
+      PROFILE_KEYS.includes(key) && Number.isFinite(value) && value >= 0 && value <= 1,
+      'Trait must be curiosity, sociability or caution; value 0–1',
+    );
+    this.profile[key] = value;
+  }
+  setChannel(channel) {
+    behaviorAssert(
+      BEHAVIOR_CHANNELS.includes(channel),
+      'Channel must be auto, speech, notification or signal',
+    );
+    this.communication = channel;
+  }
+  setSocial(enabled) {
+    behaviorAssert(typeof enabled === 'boolean', 'Social setting must be boolean');
+    this.socialEnabled = enabled;
+  }
+  setPreferenceLearning(enabled) {
+    behaviorAssert(typeof enabled === 'boolean', 'Preference setting must be boolean');
+    this.preferenceEnabled = enabled;
+  }
+  ratePreference(key, direction) {
+    behaviorAssert(this.preferenceEnabled, 'Enable preference learning first');
+    behaviorAssert(
+      FEEDBACK_KEYS.includes(key) && (direction === 1 || direction === -1),
+      'Invalid preference feedback',
+    );
+    this.feedbackScores[key] = behaviorClamp(this.feedbackScores[key] + direction, -4, 4);
+    return this.feedbackScores[key];
+  }
+  clearPreferences() {
+    this.feedbackScores = emptyFeedback();
+  }
+  setQuiet(enabled) {
+    behaviorAssert(typeof enabled === 'boolean', 'Quiet setting must be boolean');
+    this.quiet = enabled;
+  }
+  socialAllowed(facts) {
+    return (
+      this.socialEnabled &&
+      !this.quiet &&
+      this.profile.sociability > 0 &&
+      this.communication !== 'signal' &&
+      facts.userNear === true
+    );
+  }
+  preferenceFactor(key) {
+    return this.preferenceEnabled ? 2 ** (-this.feedbackScores[key] / 4) : 1;
+  }
+  advance(now) {
+    behaviorAssert(Number.isFinite(now) && now >= this.affect.at, 'Invalid behavior time');
+    const decay = Math.exp(-(now - this.affect.at) / 60);
+    this.affect.valence *= decay;
+    this.affect.frustration *= decay;
+    this.affect.at = now;
+  }
+  feedback(now, status) {
+    this.advance(now);
+    if (status === 'succeeded') {
+      this.affect.valence = behaviorClamp(this.affect.valence + 0.08, -1, 1);
+      this.affect.frustration = behaviorClamp(this.affect.frustration - 0.1);
+    } else if (status === 'failed') {
+      this.affect.valence = behaviorClamp(this.affect.valence - 0.12, -1, 1);
+      this.affect.frustration = behaviorClamp(this.affect.frustration + 0.18);
+    }
+  }
+  get rechargeThreshold() {
+    return 30 + 20 * Math.max(0, this.profile.caution - 0.5);
+  }
+  // A soft preference changes only communication cost. It never grants capabilities or permissions.
+  costs(actions, goal) {
+    if (goal.initiative === 'social')
+      actions = actions.filter((a) =>
+        ['communication.speech', 'communication.notification'].includes(a.capability),
+      );
+    if (goal.priority >= 95 || goal.desired.delivered !== true) return actions;
+    if (this.communication === 'auto')
+      return this.preferenceEnabled
+        ? actions.map((a) => {
+            const key = Object.keys(CHANNEL_CAPS).find((k) => CHANNEL_CAPS[k] === a.capability);
+            return key ? { ...a, cost: a.cost * this.preferenceFactor(key) } : a;
+          })
+        : actions;
+    const preferred = CHANNEL_CAPS[this.communication];
+    return actions.map((a) =>
+      Object.values(CHANNEL_CAPS).includes(a.capability)
+        ? { ...a, cost: a.cost * (a.capability === preferred ? 0.5 : 3) }
+        : a,
+    );
+  }
+  initiatives(now, manifest, obs, goals, cooldowns) {
+    const caps = manifest.capabilities,
+      energy = obs.telemetry?.energy,
+      known = Number.isFinite(energy),
+      can = (c) => caps.includes(c);
+    const outstanding = goals.filter(
+      (g) =>
+        !['complete', 'expired', 'cancelled'].includes(g.status) &&
+        (g.scope === 'portable' ||
+          (g.scope === 'device' && g.context === manifest.id) ||
+          (g.scope === 'environment' && g.context === manifest.environment)),
+    );
+    const has = (key) => outstanding.some((g) => g.desired[key] === true);
+    const low = known && energy < this.rechargeThreshold;
+    if (can('energy.dock') && low && !has('charged'))
+      return [
+        {
+          kind: 'recharge',
+          label: 'Autonomous recharge',
+          desired: { charged: true },
+          priority: 100,
+          score: 100,
+          reason: `energy ${energy.toFixed(1)} < threshold ${this.rechargeThreshold.toFixed(1)}`,
+        },
+      ];
+    if (
+      low ||
+      has('charged') ||
+      outstanding.some((g) => !g.initiative && g.notBefore <= now) ||
+      outstanding.some((g) => g.initiative)
+    )
+      return [];
+    const out = [];
+    const curiosity = this.profile.curiosity,
+      sociability = this.profile.sociability;
+    // Unknown energy is not permission to move when the body exposes a charging capability.
+    if (
+      can('mobility.explore') &&
+      (!can('energy.dock') || known) &&
+      now >= (cooldowns.explore ?? 0) &&
+      !has('explored') &&
+      curiosity > 0
+    ) {
+      out.push({
+        kind: 'explore',
+        label: 'Explore surroundings',
+        desired: { explored: true },
+        priority: 10,
+        score: curiosity * 2 * (1 - 0.65 * this.affect.frustration),
+        reason: 'curiosity / available mobility',
+        deadline: now + 35,
+      });
+    }
+    if (can('perception.inspect') && now >= (cooldowns.inspect ?? 0) && !has('inspected')) {
+      out.push({
+        kind: 'inspect',
+        label: 'Observe surroundings',
+        desired: { inspected: true },
+        priority: 10,
+        score: 1 - curiosity + 0.5 * this.affect.frustration,
+        reason: 'observation / available sensing',
+        deadline: now + 15,
+      });
+    }
+    if (
+      this.socialAllowed(obs.facts) &&
+      (can('communication.speech') || can('communication.notification')) &&
+      this.communication !== 'signal' &&
+      (this.lastSocialAt === null ||
+        now - this.lastSocialAt >= Math.max(60, 180 - 120 * sociability))
+    ) {
+      out.push({
+        kind: 'social',
+        label: 'Optional check-in',
+        desired: { delivered: true },
+        payload: { text: 'I am available if you need help.' },
+        priority: 10,
+        score: 2 * sociability + 0.1,
+        reason: 'opt-in check-in / nearby user',
+        deadline: now + 10,
+      });
+    }
+    return out
+      .map((i) => ({
+        ...i,
+        score: i.score / this.preferenceFactor(i.kind),
+        reason:
+          i.reason +
+          (this.preferenceEnabled && this.feedbackScores[i.kind]
+            ? ` / explicit feedback ${this.feedbackScores[i.kind]}`
+            : ''),
+      }))
+      .sort((a, b) => b.score - a.score || a.kind.localeCompare(b.kind));
+  }
+  issued(kind, now, cooldowns) {
+    if (kind === 'explore') cooldowns.explore = now + Math.max(6, 18 - 12 * this.profile.curiosity);
+    if (kind === 'inspect') cooldowns.inspect = now + 20;
+    if (kind === 'social') this.lastSocialAt = now;
+  }
+  view(energy) {
+    const known = Number.isFinite(energy);
+    return {
+      profile: { ...this.profile },
+      communication: this.communication,
+      socialEnabled: this.socialEnabled,
+      rechargeThreshold: this.rechargeThreshold,
+      energy: known ? energy : null,
+      affect: { ...this.affect },
+      mode:
+        known && energy < this.rechargeThreshold
+          ? 'low energy'
+          : this.affect.frustration > 0.45
+            ? 'recovering'
+            : this.affect.valence > 0.25
+              ? 'positive appraisal'
+              : 'neutral',
+      lastSocialAt: this.lastSocialAt,
+      quiet: this.quiet,
+      preferenceEnabled: this.preferenceEnabled,
+      feedbackScores: { ...this.feedbackScores },
+    };
+  }
+  snapshot() {
+    return behaviorCopy({
+      version: 1,
+      profile: this.profile,
+      communication: this.communication,
+      socialEnabled: this.socialEnabled,
+      affect: this.affect,
+      lastSocialAt: this.lastSocialAt,
+      quiet: this.quiet,
+      preferenceEnabled: this.preferenceEnabled,
+      feedbackScores: this.feedbackScores,
+    });
+  }
+  static restore(record, now) {
+    const b = new BehaviorModel();
+    if (record === undefined) {
+      b.advance(now);
+      return b;
+    }
+    behaviorAssert(
+      record &&
+        record.version === 1 &&
+        record.profile &&
+        Object.keys(record.profile).length === PROFILE_KEYS.length,
+      'Invalid behavior snapshot',
+    );
+    for (const k of PROFILE_KEYS) b.setTrait(k, record.profile[k]);
+    b.setChannel(record.communication);
+    b.setSocial(record.socialEnabled);
+    if (record.quiet !== undefined) b.setQuiet(record.quiet);
+    if (record.preferenceEnabled !== undefined) b.setPreferenceLearning(record.preferenceEnabled);
+    if (record.feedbackScores !== undefined) {
+      const scores = record.feedbackScores;
+      behaviorAssert(
+        scores &&
+          typeof scores === 'object' &&
+          !Array.isArray(scores) &&
+          Object.keys(scores).length === FEEDBACK_KEYS.length &&
+          FEEDBACK_KEYS.every(
+            (k) =>
+              Object.hasOwn(scores, k) && Number.isInteger(scores[k]) && Math.abs(scores[k]) <= 4,
+          ),
+        'Invalid preference scores',
+      );
+      b.feedbackScores = { ...scores };
+    }
+    const a = record.affect;
+    behaviorAssert(
+      a &&
+        Number.isFinite(a.valence) &&
+        a.valence >= -1 &&
+        a.valence <= 1 &&
+        Number.isFinite(a.frustration) &&
+        a.frustration >= 0 &&
+        a.frustration <= 1 &&
+        Number.isFinite(a.at) &&
+        a.at >= 0 &&
+        a.at <= now,
+      'Invalid appraisal state',
+    );
+    behaviorAssert(
+      record.lastSocialAt === null ||
+        (Number.isFinite(record.lastSocialAt) &&
+          record.lastSocialAt >= 0 &&
+          record.lastSocialAt <= now),
+      'Invalid social cooldown',
+    );
+    b.affect = { valence: a.valence, frustration: a.frustration, at: a.at };
+    b.lastSocialAt = record.lastSocialAt;
+    b.advance(now);
+    return b;
+  }
+}
+
+// Pure, device-neutral cognition. All time is supplied by the host.
+const terminal = (g) => ['complete', 'expired', 'cancelled'].includes(g.status);
+const copyCog = (v) => JSON.parse(JSON.stringify(v));
+function dependencyState(goal, goals, index = null) {
+  const find = (id) => (index ? index.get(id) : goals.find((g) => g.id === id));
+  if (goal.when) {
+    const condition = find(goal.when.goal);
+    if (!condition) return 'branch_not_taken';
+    if (!terminal(condition)) return 'waiting_condition';
+    if (condition.status !== goal.when.outcome) return 'branch_not_taken';
+  }
+  const prerequisites = (goal.requires ?? []).map(find);
+  if (prerequisites.some((g) => !g || ['expired', 'cancelled'].includes(g.status)))
+    return 'dependency_failed';
+  return prerequisites.every((g) => g.status === 'complete') ? null : 'waiting_dependency';
+}
+function rankGoal(goal, now, activeId = null) {
+  // Critical goals (>=95) cannot be displaced by urgency/aging of ordinary tasks.
+  const critical = goal.priority >= 95 ? 1 : 0;
+  const age = Math.max(0, now - Math.max(goal.createdAt ?? 0, goal.notBefore));
+  const aging = Math.min(8, age / 10);
+  const remaining = goal.deadline === null ? Infinity : Math.max(0, goal.deadline - now);
+  const urgency = remaining <= 20 ? 10 * (1 - remaining / 20) : 0;
+  const continuity = activeId === goal.id ? 0.5 : 0;
+  return {
+    critical,
+    base: goal.priority,
+    aging,
+    urgency,
+    continuity,
+    score: goal.priority + aging + urgency + continuity,
+  };
+}
+function compareRanks(a, b) {
+  return (
+    b.rank.critical - a.rank.critical ||
+    (a.g.initiative ? 2 : a.g.routineId ? 1 : 0) - (b.g.initiative ? 2 : b.g.routineId ? 1 : 0) ||
+    b.rank.score - a.rank.score ||
+    (a.g.deadline ?? Infinity) - (b.g.deadline ?? Infinity) ||
+    Number(a.g.id.slice(1)) - Number(b.g.id.slice(1))
+  );
+}
+class CognitiveSession {
+  constructor() {
+    this.events = [];
+    this.previous = null;
+    this.self = null;
+    this.focus = null;
+    this.options = [];
+    this.reflections = [];
+    this.working = null;
+  }
+  event(time, type, detail = {}) {
+    this.events.push({ time, type, ...copyCog(detail) });
+    if (this.events.length > 64) this.events.shift();
+  }
+  perceive(now, manifest, obs) {
+    const caps = [...manifest.capabilities].sort(),
+      facts = { ...obs.facts },
+      energy = obs.telemetry?.energy;
+    const previous = this.previous;
+    if (!previous)
+      this.event(now, 'context_entered', {
+        device: manifest.id,
+        environment: manifest.environment,
+      });
+    else {
+      for (const k of new Set([...Object.keys(previous.facts), ...Object.keys(facts)]))
+        if (previous.facts[k] !== facts[k])
+          this.event(now, 'fact_changed', {
+            fact: k,
+            from: previous.facts[k] ?? null,
+            to: facts[k] ?? null,
+          });
+      if (JSON.stringify(previous.caps) !== JSON.stringify(caps))
+        this.event(now, 'capabilities_changed', {
+          added: caps.filter((c) => !previous.caps.includes(c)),
+          removed: previous.caps.filter((c) => !caps.includes(c)),
+        });
+      if (
+        Number.isFinite(energy) &&
+        Number.isFinite(previous.energy) &&
+        energy < 30 !== previous.energy < 30
+      )
+        this.event(now, 'energy_threshold', { low: energy < 30 });
+    }
+    this.self = {
+      device: manifest.id,
+      environment: manifest.environment,
+      capabilities: caps,
+      energy: Number.isFinite(energy) ? energy : null,
+    };
+    this.previous = { facts, caps, energy };
+    this.working = {
+      time: now,
+      facts,
+      observedEntities: (obs.telemetry?.frame?.entities ?? []).slice(0, 32).map((e) => e.id),
+    };
+  }
+  select(now, options, selected) {
+    this.options = options.slice(0, 64).map((o) => copyCog(o));
+    const next = selected
+      ? {
+          goal: selected.g.id,
+          label: selected.g.label,
+          rank: selected.rank,
+          plan: selected.result.steps,
+          cost: selected.result.cost,
+        }
+      : null;
+    if (this.focus?.goal !== next?.goal) {
+      this.event(now, 'attention_shift', {
+        from: this.focus?.goal ?? null,
+        to: next?.goal ?? null,
+        reason: next ? 'highest_ranked_feasible_goal' : 'no_feasible_goal',
+      });
+    }
+    this.focus = next;
+  }
+  reflect(now, result, attempt = 0, retryAt = null) {
+    if (result.status === 'running') return;
+    this.reflections.push({ time: now, ...copyCog(result), attempt, retryAt });
+    if (this.reflections.length > 64) this.reflections.shift();
+  }
+  snapshot() {
+    return copyCog({
+      self: this.self,
+      working: this.working,
+      focus: this.focus,
+      options: this.options,
+      events: this.events,
+      reflections: this.reflections,
+    });
+  }
+}
+
+// Device-neutral memory: explicit user assertions, contextual recall and bounded experience.
+// No inferred facts, automatic promotion of memories to live observations, or learned control policy.
+const memCopy = (value) => JSON.parse(JSON.stringify(value));
+const memNorm = (value) =>
+  String(value).normalize('NFKC').toLowerCase().trim().replace(/\s+/gu, ' ');
+const memTokens = (value) => new Set(memNorm(value).match(/[\p{L}\p{N}]+/gu) ?? []);
+const MEM_EPISODES = 256,
+  MEM_PROCEDURES = 128;
+const memOutcome = ['succeeded', 'failed'];
+const memGoalEvents = ['goal.added', 'goal.complete', 'goal.cancelled', 'goal.expired'];
+const memString = (v, n = 300) => typeof v === 'string' && v.length > 0 && v.length <= n;
+const memTime = (v, now) => Number.isFinite(v) && v >= 0 && v <= now;
+function memoryKind(record) {
+  return record.entityId !== undefined
+    ? 'spatial'
+    : (record.kind ?? (record.scope === 'portable' ? 'note' : 'contextual'));
+}
+function semanticKey(key) {
+  if (!memString(key, 100) || !memString(memNorm(key), 100))
+    throw Error('Fact key must contain 1–100 characters');
+  return memNorm(key);
+}
+function validateSemanticMemory(records) {
+  const active = new Set();
+  for (const r of records) {
+    if (r.kind === undefined) continue;
+    if (r.kind === 'note') {
+      if (r.key !== undefined || r.value !== undefined) throw Error('Malformed note');
+      continue;
+    }
+    if (
+      r.kind !== 'semantic' ||
+      r.entityId !== undefined ||
+      r.scope !== 'portable' ||
+      r.context !== null ||
+      r.source !== 'user_assertion' ||
+      !memString(r.key, 100) ||
+      r.key !== semanticKey(r.key) ||
+      !memString(r.value, 300) ||
+      !r.value.trim() ||
+      r.content !== `${r.key} = ${r.value}` ||
+      !['valid', 'superseded'].includes(r.validity)
+    )
+      throw Error('Malformed semantic memory');
+    if (r.validity === 'valid') {
+      if (active.has(r.key)) throw Error('Conflicting current facts');
+      active.add(r.key);
+    }
+  }
+}
+function recallMemory(
+  records,
+  query,
+  { environment = null, device = null, now = 0, limit = 5, history = false } = {},
+) {
+  const tokens = memTokens(query);
+  if (!tokens.size) return [];
+  const eligible = records.filter(
+    (r) =>
+      (history || ['valid', 'last_known'].includes(r.validity)) &&
+      (r.scope === 'portable' ||
+        (r.scope === 'environment' && r.context === environment) ||
+        (r.scope === 'device' && r.context === device)),
+  );
+  return eligible
+    .map((r) => {
+      const terms = memTokens(r.content);
+      const matched = [...tokens].filter((t) => terms.has(t)).length;
+      const coverage = matched / tokens.size;
+      const exact = memNorm(r.content).includes(memNorm(query)) ? 1 : 0;
+      const recency = 1 / (1 + Math.max(0, now - r.time) / 60);
+      return {
+        record: r,
+        matched,
+        score: 4 * coverage + exact + 0.25 * r.confidence + 0.1 * recency,
+      };
+    })
+    .filter((r) => r.matched > 0)
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        b.record.time - a.record.time ||
+        Number(b.record.id.slice(1)) - Number(a.record.id.slice(1)),
+    )
+    .slice(0, Math.max(0, Math.min(20, limit)))
+    .map((r) => ({
+      ...memCopy(r.record),
+      kind: memoryKind(r.record),
+      score: Number(r.score.toFixed(4)),
+    }));
+}
+class ExperienceMemory {
+  constructor() {
+    this.episodes = [];
+    this.procedures = [];
+    this.droppedEpisodes = 0;
+    this.droppedProcedures = 0;
+  }
+  push(episode) {
+    this.episodes.push(episode);
+    if (this.episodes.length > MEM_EPISODES) {
+      this.episodes.shift();
+      this.droppedEpisodes++;
+    }
+  }
+  record(time, type, detail, manifest, actions) {
+    // Only structural metadata: no copied user messages, labels, coordinates or raw sensor feeds.
+    if (!manifest || !memString(manifest.id) || !memString(manifest.environment)) return;
+    const context = { device: manifest.id, environment: manifest.environment };
+    if (memGoalEvents.includes(type)) {
+      if (memString(detail.id, 64)) this.push({ time, type, goal: detail.id, ...context });
+      return;
+    }
+    if (type === 'embodiment.attached') {
+      this.push({ time, type, ...context });
+      return;
+    }
+    if (type !== 'action.result' || !memOutcome.includes(detail.status)) return;
+    const action = actions.find((a) => a.id === detail.action);
+    if (
+      !action ||
+      !memString(action.id) ||
+      !memString(action.capability) ||
+      !memString(detail.goal, 64)
+    )
+      return;
+    const reason = detail.status === 'failed' ? 'execution_failed' : null;
+    this.push({
+      time,
+      type,
+      goal: detail.goal,
+      action: action.id,
+      capability: action.capability,
+      outcome: detail.status,
+      reason,
+      ...context,
+    });
+    // Evidence is stratified by device + environment + action + capability, never assumed transferable as a success rate.
+    let p = this.procedures.find(
+      (x) =>
+        x.device === context.device &&
+        x.environment === context.environment &&
+        x.action === action.id &&
+        x.capability === action.capability,
+    );
+    if (!p) {
+      p = {
+        ...context,
+        action: action.id,
+        capability: action.capability,
+        successes: 0,
+        failures: 0,
+        lastTime: time,
+      };
+      this.procedures.push(p);
+    }
+    if (detail.status === 'succeeded') p.successes++;
+    else p.failures++;
+    p.lastTime = time;
+    if (this.procedures.length > MEM_PROCEDURES) {
+      this.procedures.sort((a, b) => a.lastTime - b.lastTime);
+      this.procedures.shift();
+      this.droppedProcedures++;
+    }
+  }
+  snapshot() {
+    return memCopy({
+      schema: 1,
+      episodes: this.episodes,
+      procedures: this.procedures,
+      droppedEpisodes: this.droppedEpisodes,
+      droppedProcedures: this.droppedProcedures,
+    });
+  }
+  static restore(state, now) {
+    const e = new ExperienceMemory();
+    if (state === undefined) return e;
+    if (
+      !state ||
+      state.schema !== 1 ||
+      !Array.isArray(state.episodes) ||
+      state.episodes.length > MEM_EPISODES ||
+      !Array.isArray(state.procedures) ||
+      state.procedures.length > MEM_PROCEDURES ||
+      ![state.droppedEpisodes, state.droppedProcedures].every(
+        (x) => Number.isSafeInteger(x) && x >= 0,
+      )
+    )
+      throw Error('Invalid experience snapshot');
+    const ctx = (x) => x && memString(x.device) && memString(x.environment);
+    let last = -1;
+    for (const x of state.episodes) {
+      if (
+        !ctx(x) ||
+        !memTime(x.time, now) ||
+        x.time < last ||
+        !(
+          memGoalEvents.includes(x.type) ||
+          ['action.result', 'embodiment.attached'].includes(x.type)
+        )
+      )
+        throw Error('Invalid episode');
+      last = x.time;
+      if (x.type !== 'embodiment.attached' && !memString(x.goal, 64))
+        throw Error('Invalid episode goal');
+      if (
+        x.type === 'action.result' &&
+        (!memString(x.action) ||
+          !memString(x.capability) ||
+          !memOutcome.includes(x.outcome) ||
+          x.reason !== (x.outcome === 'failed' ? 'execution_failed' : null))
+      )
+        throw Error('Invalid episode outcome');
+      const clean = { time: x.time, type: x.type, device: x.device, environment: x.environment };
+      if (x.type !== 'embodiment.attached') clean.goal = x.goal;
+      if (x.type === 'action.result')
+        Object.assign(clean, {
+          action: x.action,
+          capability: x.capability,
+          outcome: x.outcome,
+          reason: x.reason,
+        });
+      e.episodes.push(clean);
+    }
+    const keys = new Set();
+    for (const x of state.procedures) {
+      if (
+        !ctx(x) ||
+        !memString(x.action) ||
+        !memString(x.capability) ||
+        !memTime(x.lastTime, now) ||
+        ![x.successes, x.failures].every((v) => Number.isSafeInteger(v) && v >= 0) ||
+        !Number.isSafeInteger(x.successes + x.failures) ||
+        x.successes + x.failures === 0
+      )
+        throw Error('Invalid procedure summary');
+      const key = JSON.stringify([x.device, x.environment, x.action, x.capability]);
+      if (keys.has(key)) throw Error('Duplicate procedure summary');
+      keys.add(key);
+      e.procedures.push({
+        device: x.device,
+        environment: x.environment,
+        action: x.action,
+        capability: x.capability,
+        successes: x.successes,
+        failures: x.failures,
+        lastTime: x.lastTime,
+      });
+    }
+    e.droppedEpisodes = state.droppedEpisodes;
+    e.droppedProcedures = state.droppedProcedures;
+    return e;
+  }
+  report(manifest) {
+    return this.procedures
+      .map((p) => ({
+        ...p,
+        currentContext:
+          !!manifest &&
+          p.device === manifest.id &&
+          p.environment === manifest.environment &&
+          manifest.capabilities.includes(p.capability),
+        successRate: p.successes / (p.successes + p.failures),
+      }))
+      .sort(
+        (a, b) => Number(b.currentContext) - Number(a.currentContext) || b.lastTime - a.lastTime,
+      );
+  }
+}
+function prospectiveMemory(goals, now, manifest) {
+  return goals
+    .filter((g) => !['complete', 'expired', 'cancelled'].includes(g.status))
+    .map((g) => ({
+      id: g.id,
+      label: g.label,
+      status: g.status,
+      reason: g.reason,
+      notBefore: g.notBefore,
+      deadline: g.deadline,
+      requires: [...(g.requires ?? [])],
+      when: g.when ? { ...g.when } : null,
+      scope: g.scope,
+      context: g.context,
+      availability:
+        g.deadline !== null && now > g.deadline
+          ? 'overdue'
+          : (g.scope === 'environment' && g.context !== manifest?.environment) ||
+              (g.scope === 'device' && g.context !== manifest?.id)
+            ? 'out_of_context'
+            : now < g.notBefore
+              ? 'scheduled'
+              : g.status === 'blocked'
+                ? 'blocked'
+                : 'due',
+    }))
+    .sort((a, b) => a.notBefore - b.notBefore || Number(a.id.slice(1)) - Number(b.id.slice(1)));
+}
+
+// Device-neutral, explicit recurring goals on logical time. Never calls actuators.
+const rtTerminal = (g) => ['complete', 'expired', 'cancelled'].includes(g.status);
+const rtCopy = (x) => JSON.parse(JSON.stringify(x));
+const rtAssert = (ok, msg = 'Invalid routine') => {
+  if (!ok) throw Error(msg);
+};
+const rtName = (n) =>
+  typeof n === 'string' && /^[a-zа-яё0-9_-]{1,32}$/iu.test(n) && n === n.toLowerCase();
+const rtPeriod = (n) => Number.isSafeInteger(n) && n >= 10 && n <= 86400;
+const rtCount = (n) => Number.isSafeInteger(n) && n >= 0;
+const rtKeys = ['complete', 'expired', 'cancelled', 'missed'];
+const rtSpec = (r) =>
+  r.kind === 'say'
+    ? { desired: { delivered: true }, scope: 'portable', context: null, payload: { text: r.text } }
+    : { desired: { inspected: true }, scope: 'environment', context: r.environment, payload: {} };
+const rtValidSpec = (r) =>
+  rtName(r.id) &&
+  rtPeriod(r.period) &&
+  ['say', 'inspect'].includes(r.kind) &&
+  (r.kind === 'say'
+    ? typeof r.text === 'string' && r.text.trim() && r.text.length <= 200 && r.environment === null
+    : r.text === null &&
+      typeof r.environment === 'string' &&
+      r.environment.length > 0 &&
+      r.environment.length <= 300);
+class RoutineScheduler {
+  constructor() {
+    this.rows = [];
+  }
+  add(core, { id, period, kind, text = null, environment = null }) {
+    const r = {
+      id,
+      period,
+      kind,
+      text,
+      environment,
+      enabled: true,
+      next: core.time + period,
+      active: null,
+      counts: { complete: 0, expired: 0, cancelled: 0, missed: 0 },
+      last: null,
+    };
+    rtAssert(
+      rtValidSpec(r),
+      'Routine needs unique name, interval 10–86400s and inspect or say TEXT (up to 200 characters)',
+    );
+    rtAssert(
+      this.rows.length < 16 && !this.rows.some((x) => x.id === id),
+      'Duplicate routine or 16-routine limit',
+    );
+    this.rows.push(r);
+    return id;
+  }
+  row(id) {
+    const r = this.rows.find((x) => x.id === id);
+    rtAssert(r, 'Unknown routine');
+    return r;
+  }
+  settle(core, r) {
+    if (r.active === null) return;
+    const g = core.goals.find((x) => x.id === r.active);
+    rtAssert(g, 'Missing active routine goal');
+    if (!rtTerminal(g)) return;
+    r.counts[g.status]++;
+    r.last = { goal: g.id, status: g.status, time: core.time };
+    r.active = null;
+    core.log('routine.outcome', { routine: r.id, goal: g.id, outcome: g.status });
+    // Retain a goal only if another task explicitly depends on it. Receipts are pruned by host.
+    if (
+      !core.goals.some(
+        (x) => x.id !== g.id && ((x.requires ?? []).includes(g.id) || x.when?.goal === g.id),
+      )
+    ) {
+      core.goals = core.goals.filter((x) => x.id !== g.id);
+      if (core.session) {
+        delete core.session.failures[g.id];
+        delete core.session.plans[g.id];
+      }
+    }
+  }
+  enable(core, id, enabled) {
+    const r = this.row(id);
+    if (r.enabled === enabled) return;
+    if (!enabled && r.active) core.cancelGoal(r.active, 'routine_paused');
+    this.settle(core, r);
+    r.enabled = enabled;
+    r.next = core.time + r.period;
+  }
+  remove(core, id) {
+    const r = this.row(id);
+    this.enable(core, id, false);
+    this.rows = this.rows.filter((x) => x !== r);
+  }
+  advance(core) {
+    const now = core.time;
+    for (const r of this.rows) {
+      this.settle(core, r);
+      if (!r.enabled || now < r.next) continue;
+      const slots = Math.floor((now - r.next) / r.period) + 1;
+      const due = r.next + (slots - 1) * r.period;
+      const next = due + r.period;
+      rtAssert(Number.isFinite(next) && next > now && rtCount(slots), 'Routine clock overflow');
+      r.next = next;
+      const deadline = due + Math.min(r.period, 60);
+      const spec = rtSpec(r);
+      const contextOK =
+        spec.scope === 'portable' || core.session.manifest.environment === spec.context;
+      if (r.active || !contextOK || now >= deadline) {
+        r.counts.missed += slots;
+        continue;
+      }
+      r.counts.missed += slots - 1;
+      const id = core.addGoal({
+        ...spec,
+        label: `Routine ${r.id}: ${r.kind}`,
+        priority: 20,
+        notBefore: due,
+        deadline,
+        routineId: r.id,
+      });
+      r.active = id;
+      core.log('routine.issued', { routine: r.id, goal: id, due, deadline });
+    }
+  }
+  snapshot() {
+    return rtCopy({ schema: 1, rows: this.rows });
+  }
+  static restore(record, core) {
+    const s = new RoutineScheduler();
+    if (record === undefined) {
+      rtAssert(
+        core.goals.every((g) => !g.routineId),
+        'Missing routine snapshot',
+      );
+      return s;
+    }
+    rtAssert(
+      record?.schema === 1 && Array.isArray(record.rows) && record.rows.length <= 16,
+      'Invalid routine snapshot',
+    );
+    const ids = new Set(),
+      active = new Set();
+    for (const r of record.rows) {
+      rtAssert(
+        r &&
+          rtValidSpec(r) &&
+          !ids.has(r.id) &&
+          typeof r.enabled === 'boolean' &&
+          Number.isFinite(r.next) &&
+          r.next >= 0 &&
+          r.next <= core.time + r.period &&
+          r.counts &&
+          rtKeys.every((k) => rtCount(r.counts[k])),
+        'Invalid routine record',
+      );
+      ids.add(r.id);
+      rtAssert(
+        r.last === null ||
+          (r.last &&
+            /^g\d+$/.test(r.last.goal) &&
+            Number(r.last.goal.slice(1)) <= core.seq &&
+            ['complete', 'expired', 'cancelled'].includes(r.last.status) &&
+            Number.isFinite(r.last.time) &&
+            r.last.time >= 0 &&
+            r.last.time <= core.time),
+        'Invalid routine outcome',
+      );
+      if (r.active !== null) {
+        const g = core.goals.find((x) => x.id === r.active),
+          spec = rtSpec(r);
+        rtAssert(
+          r.enabled &&
+            g &&
+            !active.has(g.id) &&
+            g.routineId === r.id &&
+            g.priority === 20 &&
+            g.scope === spec.scope &&
+            g.context === spec.context &&
+            JSON.stringify(g.desired) === JSON.stringify(spec.desired) &&
+            JSON.stringify(g.payload) === JSON.stringify(spec.payload) &&
+            g.deadline === g.notBefore + Math.min(r.period, 60) &&
+            g.notBefore <= core.time,
+          'Invalid active routine goal',
+        );
+        active.add(g.id);
+      }
+      s.rows.push(
+        rtCopy({
+          id: r.id,
+          period: r.period,
+          kind: r.kind,
+          text: r.text,
+          environment: r.environment,
+          enabled: r.enabled,
+          next: r.next,
+          active: r.active,
+          counts: Object.fromEntries(rtKeys.map((k) => [k, r.counts[k]])),
+          last: r.last,
+        }),
+      );
+    }
+    rtAssert(
+      core.goals.every((g) => !g.routineId || rtTerminal(g) || active.has(g.id)),
+      'Untracked routine goal',
+    );
+    return s;
+  }
+}
+
+// Opt-in recognition of recurring manual inspections. No actuator access or automatic scheduling.
+const hCheck = (ok, msg = 'Invalid habit state') => {
+  if (!ok) throw Error(msg);
+};
+const hCopy = (x) => JSON.parse(JSON.stringify(x));
+const hContext = (x) => typeof x === 'string' && x.length > 0 && x.length <= 300;
+const hMedian = (xs) => {
+  const s = [...xs].sort((a, b) => a - b);
+  return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+};
+class HabitModel {
+  constructor() {
+    this.enabled = false;
+    this.since = 0;
+    this.rows = [];
+  }
+  setEnabled(on, now) {
+    hCheck(typeof on === 'boolean' && Number.isFinite(now) && now >= 0);
+    if (on && !this.enabled) this.since = now;
+    this.enabled = on;
+  }
+  clear() {
+    this.rows = [];
+  }
+  observe(goal, manifest, now) {
+    if (
+      !this.enabled ||
+      goal.habitSample !== true ||
+      goal.status !== 'complete' ||
+      goal.createdAt < this.since ||
+      goal.scope !== 'environment' ||
+      goal.context !== manifest.environment ||
+      !hContext(goal.context) ||
+      !Number.isFinite(goal.createdAt) ||
+      goal.createdAt < 0 ||
+      goal.createdAt > now ||
+      now - goal.createdAt > 60
+    )
+      return;
+    let r = this.rows.find((x) => x.environment === goal.context);
+    if (!r) {
+      r = { environment: goal.context, times: [] };
+      this.rows.push(r);
+    }
+    const t = goal.createdAt;
+    if (r.times.length && t - r.times.at(-1) < 10) return;
+    r.times.push(t);
+    r.times = r.times.slice(-8);
+    if (this.rows.length > 16) {
+      this.rows.sort(
+        (a, b) => a.times.at(-1) - b.times.at(-1) || a.environment.localeCompare(b.environment),
+      );
+      this.rows.shift();
+    }
+  }
+  suggest(core, environment) {
+    if (
+      !this.enabled ||
+      core.routines.rows.some((r) => r.kind === 'inspect' && r.environment === environment)
+    )
+      return null;
+    const times = this.rows.find((r) => r.environment === environment)?.times.slice(-4);
+    if (!times || times.length < 4) return null;
+    const gaps = times.slice(1).map((t, i) => t - times[i]);
+    const period = Math.round(hMedian(gaps));
+    if (
+      period < 10 ||
+      period > 86400 ||
+      gaps.some((g) => Math.abs(g - period) > Math.max(1, 0.15 * period)) ||
+      core.time - times.at(-1) > 2 * period
+    )
+      return null;
+    return {
+      environment,
+      period,
+      samples: 4,
+      last: times.at(-1),
+      maxDeviation: Math.max(...gaps.map((g) => Math.abs(g - period))),
+    };
+  }
+  accept(core, id) {
+    const env = core.session?.manifest.environment;
+    const p = this.suggest(core, env);
+    hCheck(p, 'No current habit proposal in this environment');
+    return core.routines.add(core, { id, period: p.period, kind: 'inspect', environment: env });
+  }
+  snapshot() {
+    return hCopy({ schema: 1, enabled: this.enabled, since: this.since, rows: this.rows });
+  }
+  static restore(s, now) {
+    const h = new HabitModel();
+    if (s === undefined) return h;
+    hCheck(
+      s?.schema === 1 &&
+        typeof s.enabled === 'boolean' &&
+        Number.isFinite(s.since) &&
+        s.since >= 0 &&
+        s.since <= now &&
+        Array.isArray(s.rows) &&
+        s.rows.length <= 16,
+    );
+    h.enabled = s.enabled;
+    h.since = s.since;
+    const seen = new Set();
+    for (const r of s.rows) {
+      hCheck(
+        r &&
+          hContext(r.environment) &&
+          !seen.has(r.environment) &&
+          Array.isArray(r.times) &&
+          r.times.length >= 1 &&
+          r.times.length <= 8 &&
+          r.times.every(
+            (t, i) => Number.isFinite(t) && t >= 0 && t <= now && (!i || t - r.times[i - 1] >= 10),
+          ),
+      );
+      seen.add(r.environment);
+      h.rows.push({ environment: r.environment, times: [...r.times] });
+    }
+    return h;
+  }
+}
+
+// Portable cognition. No DOM, clocks, filesystem or device-specific branches.
+
+
+
+
+
+
+const VERSION = 1;
+const clone = (x) => JSON.parse(JSON.stringify(x));
+const matches = (state, required) => Object.entries(required).every(([k, v]) => state[k] === v);
+const keyOf = (state) =>
+  JSON.stringify(Object.entries(state).sort(([a], [b]) => a.localeCompare(b)));
+const assert = (ok, message) => {
+  if (!ok) throw new Error(message);
+};
+const DEFAULT_ACTIONS = Object.freeze(
+  [
+    {
+      id: 'find',
+      capability: 'perception.locate',
+      cost: 1,
+      pre: {},
+      effects: { userLocated: true },
+    },
+    {
+      id: 'approach',
+      capability: 'mobility.approach',
+      cost: 2,
+      pre: { userLocated: true },
+      effects: { userNear: true },
+    },
+    {
+      id: 'speak',
+      capability: 'communication.speech',
+      cost: 1,
+      pre: { userNear: true },
+      effects: { delivered: true },
+    },
+    {
+      id: 'notify',
+      capability: 'communication.notification',
+      cost: 3,
+      pre: {},
+      effects: { delivered: true },
+    },
+    {
+      id: 'signal',
+      capability: 'communication.confirmedSignal',
+      cost: 1,
+      pre: { userNear: true },
+      effects: { delivered: true },
+    },
+    { id: 'dock', capability: 'energy.dock', cost: 2, pre: {}, effects: { charged: true } },
+    {
+      id: 'inspect',
+      capability: 'perception.inspect',
+      cost: 2,
+      pre: {},
+      effects: { inspected: true },
+    },
+    {
+      id: 'explore',
+      capability: 'mobility.explore',
+      cost: 3,
+      pre: {},
+      effects: { explored: true },
+    },
+    {
+      id: 'scan_target',
+      capability: 'perception.scanTarget',
+      cost: 1,
+      pre: {},
+      effects: { targetObserved: true },
+    },
+    {
+      id: 'search_target',
+      capability: 'mobility.searchTarget',
+      cost: 4,
+      pre: {},
+      effects: { targetObserved: true },
+    },
+    {
+      id: 'pick_object',
+      capability: 'manipulation.pick',
+      cost: 3,
+      pre: { targetObserved: true },
+      effects: { objectHeld: true },
+    },
+    {
+      id: 'place_object',
+      capability: 'manipulation.place',
+      cost: 3,
+      pre: { objectHeld: true },
+      effects: { objectPlaced: true, objectHeld: false },
+    },
+  ].map((a) =>
+    Object.freeze({ ...a, pre: Object.freeze(a.pre), effects: Object.freeze(a.effects) }),
+  ),
+);
+
+// Uniform-cost search over declarative facts. Effects are predictions, never proof of execution.
+function plan(facts, desired, actions, capabilities, blocked = [], limit = 512) {
+  // Backward relevance closure: every action that writes a relevant fact and
+  // every fact needed by its preconditions. Include negative effects as writes.
+  const allowed = actions.filter(
+    (a) => capabilities.includes(a.capability) && !blocked.includes(a.id),
+  );
+  const relevant = new Set(Object.keys(desired)),
+    useful = new Set();
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const a of allowed) {
+      if (useful.has(a) || !Object.keys(a.effects).some((k) => relevant.has(k))) continue;
+      useful.add(a);
+      for (const k of Object.keys(a.pre)) relevant.add(k);
+      changed = true;
+    }
+  }
+  const project = (o) => Object.fromEntries(Object.entries(o).filter(([k]) => relevant.has(k)));
+  const candidates = allowed
+    .filter((a) => useful.has(a))
+    .map((a) => ({ ...a, effects: project(a.effects) }));
+  const root = project(facts),
+    rootKey = keyOf(root);
+  const queue = [],
+    best = new Map();
+  let expanded = 0,
+    order = 0;
+  const compare = (a, b) => a.cost - b.cost || a.steps.length - b.steps.length || a.order - b.order;
+  const push = (node) => {
+    let i = queue.length;
+    queue.push(node);
+    while (i) {
+      const p = (i - 1) >> 1;
+      if (compare(queue[p], node) <= 0) break;
+      queue[i] = queue[p];
+      i = p;
+    }
+    queue[i] = node;
+  };
+  const pop = () => {
+    const first = queue[0],
+      last = queue.pop();
+    if (queue.length) {
+      let i = 0;
+      while (i * 2 + 1 < queue.length) {
+        let j = i * 2 + 1;
+        if (j + 1 < queue.length && compare(queue[j + 1], queue[j]) < 0) j++;
+        if (compare(last, queue[j]) <= 0) break;
+        queue[i] = queue[j];
+        i = j;
+      }
+      queue[i] = last;
+    }
+    return first;
+  };
+  const offer = (state, key, steps, cost) => {
+    const old = best.get(key);
+    if (old && (old.cost < cost || (old.cost === cost && old.steps.length <= steps.length))) return;
+    const node = { facts: state, key, steps, cost, order: order++ };
+    best.set(key, node);
+    push(node);
+  };
+  offer(root, rootKey, [], 0);
+  while (queue.length) {
+    const node = pop();
+    if (best.get(node.key) !== node) continue;
+    if (expanded >= limit) return { steps: null, cost: null, expanded, reason: 'search_limit' };
+    expanded++;
+    if (matches(node.facts, desired)) return { steps: node.steps, cost: node.cost, expanded };
+    for (const a of candidates) {
+      if (!matches(node.facts, a.pre)) continue;
+      const next = { ...node.facts, ...a.effects },
+        key = keyOf(next);
+      if (key !== node.key) offer(next, key, [...node.steps, a.id], node.cost + a.cost);
+    }
+  }
+  return { steps: null, cost: null, expanded, reason: 'unreachable' };
+}
+
+function appendMemory(core, content, { scope = 'portable', context = null, confidence = 1 } = {}) {
+  assert(['portable', 'environment', 'device'].includes(scope), 'Unknown memory scope');
+  assert(scope === 'portable' || (typeof context === 'string' && context), 'Context required');
+  assert(Number.isFinite(confidence) && confidence >= 0 && confidence <= 1, 'Invalid confidence');
+  const m = {
+    id: `m${++core.seq}`,
+    content: String(content),
+    scope,
+    context,
+    confidence,
+    time: core.time,
+    validity: 'valid',
+  };
+  core.memory.push(m);
+  return m;
+}
+
+class CompanionCore {
+  constructor({ id = 'one-001', name = 'ONE', actions = DEFAULT_ACTIONS } = {}) {
+    this.identity = { id, name };
+    this.preferences = {};
+    this.goals = [];
+    this.memory = [];
+    this.habits = new HabitModel();
+    this.routines = new RoutineScheduler();
+    this.experience = new ExperienceMemory();
+    this.learning = new LearningModel();
+    this.behavior = new BehaviorModel();
+    this.actions = clone(actions);
+    this.time = 0;
+    this.seq = 0;
+    this.trace = [];
+    this.session = null;
+    for (const a of this.actions)
+      assert(
+        typeof a.id === 'string' &&
+          typeof a.capability === 'string' &&
+          Number.isFinite(a.cost) &&
+          a.cost > 0 &&
+          a.pre &&
+          a.effects,
+        'Invalid action descriptor',
+      );
+    assert(
+      new Set(this.actions.map((a) => a.id)).size === this.actions.length,
+      'Duplicate action IDs',
+    );
+  }
+  log(type, detail = {}) {
+    this.trace.push({ time: this.time, type, ...clone(detail) });
+    if (this.trace.length > 400) this.trace.shift();
+    this.experience.record(this.time, type, detail, this.session?.manifest, this.actions);
+  }
+  remember(content, options) {
+    return appendMemory(this, content, options).id;
+  }
+  rememberFact(key, value) {
+    key = semanticKey(key);
+    assert(
+      typeof value === 'string' && value.trim() && value.length <= 300,
+      'Fact value must contain 1–300 characters',
+    );
+    value = value.trim();
+    const current = this.memory.find(
+      (m) => m.kind === 'semantic' && m.key === key && m.validity === 'valid',
+    );
+    if (current?.value === value) return current.id;
+    if (current) current.validity = 'superseded';
+    const record = appendMemory(this, `${key} = ${value}`);
+    Object.assign(record, { kind: 'semantic', key, value, source: 'user_assertion' });
+    return record.id;
+  }
+  fact(key) {
+    const k = semanticKey(key);
+    const m = this.memory.find(
+      (m) => m.kind === 'semantic' && m.key === k && m.validity === 'valid',
+    );
+    return m ? clone(m) : null;
+  }
+  recall(query, options = {}) {
+    return recallMemory(this.memory, query, {
+      ...options,
+      environment: this.session?.manifest.environment,
+      device: this.session?.manifest.id,
+      now: this.time,
+    });
+  }
+  forget(id) {
+    const length = this.memory.length;
+    this.memory = this.memory.filter((m) => m.id !== id);
+    return this.memory.length !== length;
+  }
+  forgetFact(key) {
+    const k = semanticKey(key),
+      length = this.memory.length;
+    this.memory = this.memory.filter((m) => m.kind !== 'semantic' || m.key !== k);
+    return length - this.memory.length;
+  }
+  clearExperience() {
+    this.experience = new ExperienceMemory();
+    this.learning.clear();
+    this.habits.clear();
+  }
+  actionCosts(goal, manifest, estimates = null) {
+    return this.learning.costs(
+      this.behavior.costs(
+        this.actions.filter(
+          (a) => goal.desired.objectPlaced === true || !a.capability.startsWith('manipulation.'),
+        ),
+        goal,
+      ),
+      this.actions,
+      goal,
+      manifest,
+      this.time,
+      this.behavior.communication,
+      estimates,
+    );
+  }
+  intentions() {
+    return prospectiveMemory(this.goals, this.time, this.session?.manifest);
+  }
+  prepareGoal(
+    {
+      label,
+      desired,
+      priority = 50,
+      notBefore = 0,
+      deadline = null,
+      scope = 'portable',
+      context = null,
+      payload = {},
+      requires = [],
+      initiative = null,
+      when = null,
+      routineId = null,
+      habitSample = false,
+    },
+    goals,
+    seq,
+  ) {
+    assert(
+      typeof label === 'string' && label.trim() && desired && Object.keys(desired).length,
+      'Goal needs label and desired facts',
+    );
+    assert(
+      Object.values(desired).every((v) => typeof v === 'boolean'),
+      'Goal facts must be boolean',
+    );
+    assert(
+      Number.isFinite(priority) &&
+        Number.isFinite(notBefore) &&
+        (deadline === null || (Number.isFinite(deadline) && deadline >= notBefore)),
+      'Invalid scheduling',
+    );
+    assert(
+      ['portable', 'environment', 'device'].includes(scope) &&
+        (scope === 'portable' || (typeof context === 'string' && context)),
+      'Invalid goal scope',
+    );
+    assert(
+      Array.isArray(requires) &&
+        new Set(requires).size === requires.length &&
+        requires.every((id) => {
+          const dep = goals.find((g) => g.id === id);
+          return dep && (dep.scope !== 'device' || (scope === 'device' && dep.context === context));
+        }),
+      'Invalid goal dependencies',
+    );
+    assert(
+      when === null ||
+        (when &&
+          ['complete', 'expired'].includes(when.outcome) &&
+          goals.some((g) => g.id === when.goal && g.scope !== 'device')),
+      'Invalid branch condition',
+    );
+    assert(
+      initiative === null ||
+        (scope === 'device' && ['explore', 'inspect', 'social', 'recharge'].includes(initiative)),
+      'Invalid initiative',
+    );
+    assert(
+      routineId === null ||
+        (typeof routineId === 'string' &&
+          /^[a-zа-яё0-9_-]{1,32}$/iu.test(routineId) &&
+          scope !== 'device' &&
+          priority === 20 &&
+          initiative === null),
+      'Invalid routine goal',
+    );
+    const g = {
+      id: `g${seq}`,
+      label,
+      desired: clone(desired),
+      priority,
+      notBefore,
+      deadline,
+      scope,
+      context,
+      payload: clone(payload),
+      requires: [...requires],
+      initiative,
+      when: when ? clone(when) : null,
+      createdAt: this.time,
+      status: 'pending',
+      reason: null,
+    };
+    if (routineId !== null) g.routineId = routineId;
+    if (habitSample) {
+      assert(
+        scope === 'environment' &&
+          desired.inspected === true &&
+          Object.keys(desired).length === 1 &&
+          initiative === null &&
+          routineId === null &&
+          !requires.length &&
+          !when,
+        'Invalid habit sample goal',
+      );
+      g.habitSample = true;
+    }
+    return g;
+  }
+  // Validate every dependency and goal before making any batch visible to the scheduler.
+  addGoalBatch(specs) {
+    assert(Array.isArray(specs) && specs.length >= 1 && specs.length <= 32, 'Invalid goal batch');
+    assert(Number.isSafeInteger(this.seq + specs.length), 'Goal sequence exhausted');
+    const staged = [];
+    for (const spec of specs)
+      staged.push(this.prepareGoal(spec, [...this.goals, ...staged], this.seq + staged.length + 1));
+    this.seq += staged.length;
+    this.goals.push(...staged);
+    for (const g of staged) this.log('goal.added', { id: g.id, label: g.label });
+    return staged.map((g) => g.id);
+  }
+  addGoal(spec) {
+    return this.addGoalBatch([spec])[0];
+  }
+
+  cancelGoal(id, reason = 'user_cancelled') {
+    const g = this.goals.find((g) => g.id === id);
+    if (!g || ['complete', 'expired', 'cancelled'].includes(g.status)) return false;
+    g.status = 'cancelled';
+    g.reason = reason;
+    if (this.session?.active?.goal === id) {
+      this.session.adapter.cancel?.(reason);
+      this.session.active = null;
+    }
+    this.log('goal.cancelled', { id, reason });
+    return true;
+  }
+  // Portable migration excludes device records. Explicit same-device checkpoints retain them, never active plans or transient facts.
+  snapshot({ localDevice = null } = {}) {
+    const retain = (r) =>
+      r.scope !== 'device' || (localDevice !== null && r.context === localDevice);
+    return clone({
+      version: VERSION,
+      identity: this.identity,
+      preferences: this.preferences,
+      goals: this.goals.filter(retain),
+      memory: this.memory.filter(retain),
+      time: this.time,
+      seq: this.seq,
+      experience: this.experience.snapshot(),
+      behavior: this.behavior.snapshot(),
+      learning: this.learning.snapshot(),
+      routines: this.routines.snapshot(),
+      habits: this.habits.snapshot(),
+    });
+  }
+  static restore(state, { actions = DEFAULT_ACTIONS, localDevice = null } = {}) {
+    assert(state && state.version === VERSION, 'Unsupported snapshot version');
+    assert(
+      typeof state.identity?.id === 'string' &&
+        typeof state.identity?.name === 'string' &&
+        Array.isArray(state.goals) &&
+        Array.isArray(state.memory) &&
+        Number.isFinite(state.time) &&
+        state.time >= 0 &&
+        Number.isSafeInteger(state.seq) &&
+        state.seq >= 0,
+      'Malformed snapshot',
+    );
+    assert(
+      state.preferences &&
+        typeof state.preferences === 'object' &&
+        !Array.isArray(state.preferences),
+      'Malformed preferences',
+    );
+    const ids = new Set();
+    for (const r of [...state.goals, ...state.memory]) {
+      assert(
+        r &&
+          typeof r.id === 'string' &&
+          /^[gm]\d+$/.test(r.id) &&
+          Number(r.id.slice(1)) <= state.seq &&
+          !ids.has(r.id) &&
+          (['portable', 'environment'].includes(r.scope) ||
+            (r.scope === 'device' && localDevice !== null && r.context === localDevice)) &&
+          (r.scope === 'portable' || typeof r.context === 'string'),
+        'Malformed record',
+      );
+      ids.add(r.id);
+    }
+    for (const g of state.goals)
+      assert(
+        typeof g.label === 'string' &&
+          g.desired &&
+          Object.keys(g.desired).length &&
+          Object.values(g.desired).every((v) => typeof v === 'boolean') &&
+          Number.isFinite(g.priority) &&
+          Number.isFinite(g.notBefore) &&
+          (g.deadline === null || (Number.isFinite(g.deadline) && g.deadline >= g.notBefore)) &&
+          ['pending', 'blocked', 'complete', 'expired', 'cancelled'].includes(g.status),
+        'Malformed goal',
+      );
+    for (const m of state.memory)
+      assert(
+        typeof m.content === 'string' &&
+          Number.isFinite(m.confidence) &&
+          m.confidence >= 0 &&
+          m.confidence <= 1 &&
+          Number.isFinite(m.time) &&
+          (m.entityId === undefined ||
+            (typeof m.entityId === 'string' &&
+              m.scope === 'environment' &&
+              Number.isFinite(m.position?.x) &&
+              Number.isFinite(m.position?.z))),
+        'Malformed memory',
+      );
+    const goalsById = new Map(state.goals.map((g) => [g.id, g]));
+    for (const g of state.goals) {
+      const branch = g.when == null ? null : goalsById.get(g.when.goal);
+      assert(
+        g.when == null ||
+          (['complete', 'expired'].includes(g.when.outcome) &&
+            branch &&
+            branch.scope !== 'device' &&
+            Number(branch.id.slice(1)) < Number(g.id.slice(1))),
+        'Invalid branch condition',
+      );
+      assert(
+        g.habitSample === undefined ||
+          (g.habitSample === true &&
+            g.scope === 'environment' &&
+            g.desired.inspected === true &&
+            Object.keys(g.desired).length === 1 &&
+            !g.initiative &&
+            !g.routineId &&
+            !g.requires?.length &&
+            !g.when),
+        'Invalid habit sample goal',
+      );
+      assert(
+        g.initiative === undefined ||
+          g.initiative === null ||
+          (g.scope === 'device' &&
+            ['explore', 'inspect', 'social', 'recharge'].includes(g.initiative)),
+        'Unexpected portable initiative',
+      );
+      assert(
+        g.createdAt === undefined ||
+          (Number.isFinite(g.createdAt) && g.createdAt >= 0 && g.createdAt <= state.time),
+        'Invalid creation time',
+      );
+      assert(
+        g.requires === undefined ||
+          (Array.isArray(g.requires) &&
+            new Set(g.requires).size === g.requires.length &&
+            g.requires.every((id) => {
+              const dep = goalsById.get(id);
+              return (
+                typeof id === 'string' &&
+                Number(id.slice(1)) < Number(g.id.slice(1)) &&
+                dep &&
+                (dep.scope !== 'device' || (g.scope === 'device' && dep.context === g.context))
+              );
+            })),
+        'Invalid goal dependencies',
+      );
+    }
+    validateSemanticMemory(state.memory);
+    const c = new CompanionCore({ id: state.identity.id, name: state.identity.name, actions });
+    c.preferences = clone(state.preferences);
+    c.goals = clone(state.goals);
+    c.memory = clone(state.memory);
+    c.time = state.time;
+    c.seq = state.seq;
+    c.experience = ExperienceMemory.restore(state.experience, state.time);
+    c.behavior = BehaviorModel.restore(state.behavior, state.time);
+    c.learning = LearningModel.restore(state.learning, state.time);
+    c.routines = RoutineScheduler.restore(state.routines, c);
+    c.habits = HabitModel.restore(state.habits, state.time);
+    c.log('state.restored');
+    return c;
+  }
+  attach(adapter) {
+    const manifest = adapter.describe();
+    assert(
+      typeof manifest.id === 'string' &&
+        typeof manifest.environment === 'string' &&
+        Array.isArray(manifest.capabilities) &&
+        manifest.capabilities.every((x) => typeof x === 'string'),
+      'Invalid capability manifest',
+    );
+    this.session?.adapter.cancel?.('reattach');
+    this.session = {
+      adapter,
+      manifest: clone(manifest),
+      facts: {},
+      plans: {},
+      failures: {},
+      last: null,
+      active: null,
+      cognition: new CognitiveSession(),
+      initiativeCooldowns: {},
+    };
+    for (const m of this.memory) {
+      // Unverified environmental observations are not restored as current facts, even in same environment.
+      if (m.kind === 'semantic' && m.validity === 'superseded') continue;
+      m.validity =
+        m.scope === 'portable'
+          ? 'valid'
+          : (m.scope === 'environment' && m.context === manifest.environment) ||
+              (m.scope === 'device' && m.context === manifest.id)
+            ? 'needs_observation'
+            : 'out_of_context';
+    }
+    for (const g of this.goals)
+      if (!['complete', 'expired', 'cancelled'].includes(g.status)) {
+        g.status = 'pending';
+        g.reason = null;
+      }
+    this.log('embodiment.attached', { id: manifest.id, capabilities: manifest.capabilities });
+  }
+  tick(now = this.time + 1, { autonomy = false } = {}) {
+    assert(this.session, 'Attach an adapter first');
+    assert(Number.isFinite(now) && now >= this.time, 'Time must be monotonic');
+    this.time = now;
+    const s = this.session;
+    const next = s.adapter.describe();
+    assert(
+      next.id === s.manifest.id && next.environment === s.manifest.environment,
+      'Device/environment changed; reattach required',
+    );
+    const changed =
+      JSON.stringify([...next.capabilities].sort()) !==
+      JSON.stringify([...s.manifest.capabilities].sort());
+    if (changed) {
+      s.failures = {};
+      this.log('capabilities.changed', { capabilities: next.capabilities });
+    }
+    s.manifest = clone(next);
+    const obs = s.adapter.observe();
+    s.facts = { ...obs.facts };
+    s.last = null;
+    s.cognition.perceive(now, next, obs);
+    this.behavior.advance(now);
+    this.routines.advance(this);
+    // Only opt-in, host-enabled initiative may create device-scoped goals. User tasks are never removed.
+    for (const g of this.goals)
+      if (g.initiative && !['complete', 'expired', 'cancelled'].includes(g.status)) {
+        if (!autonomy) this.cancelGoal(g.id, 'autonomy_disabled');
+        else if (g.initiative === 'social' && !this.behavior.socialAllowed(obs.facts))
+          this.cancelGoal(g.id, 'social_context_changed');
+      }
+    if (autonomy) {
+      const initiatives = this.behavior.initiatives(
+        now,
+        next,
+        obs,
+        this.goals,
+        s.initiativeCooldowns,
+      );
+      const choice = initiatives.find(
+        (i) =>
+          plan(
+            obs.facts,
+            i.desired,
+            this.actionCosts({ ...i, initiative: i.kind }, next),
+            next.capabilities,
+          ).steps !== null,
+      );
+      if (choice) {
+        const id = this.addGoal({
+          label: choice.label,
+          desired: choice.desired,
+          priority: choice.priority,
+          payload: choice.payload ?? {},
+          deadline: choice.deadline ?? null,
+          scope: 'device',
+          context: next.id,
+          initiative: choice.kind,
+        });
+        this.behavior.issued(choice.kind, now, s.initiativeCooldowns);
+        this.log('behavior.initiative', {
+          id,
+          kind: choice.kind,
+          reason: choice.reason,
+          score: choice.score,
+        });
+      }
+    }
+    // An asynchronous result may already satisfy the goal (or change the next plan).
+    // Settle that dispatched operation exactly once before ordinary goal selection.
+    // Only adapters with a non-dispatching terminal-result hook use this path.
+    if (s.active && typeof s.adapter.consumeTerminal === 'function') {
+      const g = this.goals.find((x) => x.id === s.active.goal),
+        action = this.actions.find((x) => x.id === s.active.action);
+      if (g && action && !['complete', 'expired', 'cancelled'].includes(g.status)) {
+        const reply = s.adapter.consumeTerminal(action, g);
+        if (reply) {
+          const actual = { ...s.adapter.observe().facts, ...s.adapter.goalFacts(g.id, g) },
+            verified = reply.ok === true && matches(actual, action.effects);
+          s.active = null;
+          s.last = {
+            goal: g.id,
+            action: action.id,
+            plan: s.previous?.plan ?? [action.id],
+            ok: verified,
+            status: verified ? 'succeeded' : 'failed',
+            reason: verified ? null : (reply.reason ?? 'unverified_effect'),
+          };
+          this.log('action.result', s.last);
+          s.previous = s.last;
+          if (verified) {
+            s.failures[g.id] = (s.failures[g.id] ?? []).filter((f) => f.action !== action.id);
+            s.cognition.reflect(now, s.last);
+          } else {
+            const history = s.failures[g.id] ?? [],
+              attempts = (history.find((f) => f.action === action.id)?.attempts ?? 0) + 1,
+              retryAt = now + Math.min(16, 4 * 2 ** (attempts - 1));
+            s.failures[g.id] = [
+              ...history.filter((f) => f.action !== action.id),
+              { action: action.id, until: retryAt, attempts },
+            ];
+            s.cognition.reflect(now, s.last, attempts, retryAt);
+          }
+          this.behavior.feedback(now, s.last.status);
+          if (
+            next.capabilities.includes(action.capability) &&
+            s.adapter.authorize(action, g) === true &&
+            ![
+              'adapter_exception',
+              'not_allowed',
+              'permission_changed',
+              'preflight_denied',
+            ].includes(reply.reason)
+          )
+            this.learning.record(next, action, g, now, s.last.status);
+          if (matches(actual, g.desired)) {
+            g.status = 'complete';
+            g.reason = null;
+            this.log('goal.complete', { id: g.id, evidence: 'observed' });
+            this.habits.observe(g, next, now);
+          }
+          return clone(s.last);
+        }
+      }
+    }
+    // Evaluate every pending goal; a blocked high-priority goal cannot starve feasible lower-priority goals.
+    const candidates = this.goals
+      .filter((g) => !['complete', 'expired', 'cancelled'].includes(g.status))
+      .map((g) => ({ g, rank: rankGoal(g, now, s.active?.goal) }))
+      .sort(compareRanks);
+    const goalsById = new Map(this.goals.map((g) => [g.id, g]));
+    let selected = null;
+    const options = [];
+    s.plans = {};
+    // A tick has one manifest, one logical time and no outcome updates until dispatch.
+    // Cache only reliability estimates, never goal-specific costs or authorization.
+    const learningEstimates = new Map();
+    // Evaluate dependency/branch outcomes before expiry, in creation order.
+    // An unchosen branch must never become an expired task and trigger its fallback.
+    // A dependent task's absolute deadline is checked once its prerequisites resolve.
+    for (const { g } of [...candidates].sort(
+      (a, b) => Number(a.g.id.slice(1)) - Number(b.g.id.slice(1)),
+    )) {
+      const dependency = dependencyState(g, this.goals, goalsById);
+      if (dependency === 'branch_not_taken') {
+        this.cancelGoal(g.id, dependency);
+        continue;
+      }
+      if (!dependency && g.deadline !== null && now > g.deadline) {
+        g.status = 'expired';
+        g.reason = 'deadline';
+        this.log('goal.expired', { id: g.id });
+      }
+    }
+    for (const { g, rank } of candidates) {
+      const report = (status, reason = null, result = null) =>
+        options.push({
+          id: g.id,
+          label: g.label,
+          rank,
+          status,
+          reason,
+          plan: result?.steps ?? null,
+          cost: result?.cost ?? null,
+        });
+      if (g.status === 'expired') {
+        report('expired', 'deadline');
+        continue;
+      }
+      if (g.status === 'cancelled') {
+        report('cancelled', g.reason);
+        continue;
+      }
+      const dependency = dependencyState(g, this.goals, goalsById);
+      if (dependency === 'branch_not_taken') {
+        this.cancelGoal(g.id, dependency);
+        report('cancelled', dependency);
+        continue;
+      }
+      if (dependency) {
+        g.status = 'blocked';
+        g.reason = dependency;
+        report('blocked', dependency);
+        continue;
+      }
+      if (now < g.notBefore) {
+        report('scheduled', 'not_before');
+        continue;
+      }
+      if (
+        (g.scope === 'environment' && g.context !== next.environment) ||
+        (g.scope === 'device' && g.context !== next.id)
+      ) {
+        g.status = 'blocked';
+        g.reason = 'context_mismatch';
+        report('blocked', g.reason);
+        continue;
+      }
+      const facts = { ...obs.facts, ...s.adapter.goalFacts(g.id, g) };
+      if (matches(facts, g.desired)) {
+        g.status = 'complete';
+        g.reason = null;
+        this.log('goal.complete', { id: g.id, evidence: 'observed' });
+        this.habits.observe(g, next, now);
+        report('complete');
+        continue;
+      }
+      const blocked = (s.failures[g.id] ?? []).filter((f) => f.until > now).map((f) => f.action);
+      const result = plan(
+        facts,
+        g.desired,
+        this.actionCosts(g, next, learningEstimates),
+        next.capabilities,
+        blocked,
+      );
+      s.plans[g.id] = result;
+      if (!result.steps) {
+        if (g.reason !== result.reason)
+          this.log('goal.blocked', { id: g.id, reason: result.reason });
+        g.status = 'blocked';
+        g.reason = result.reason;
+        report('blocked', g.reason, result);
+        continue;
+      }
+      g.status = 'pending';
+      g.reason = null;
+      report('feasible', null, result);
+      if (!selected) selected = { g, result, facts, rank };
+    }
+    s.cognition.select(now, options, selected);
+    if (!selected) {
+      if (s.active) {
+        s.adapter.cancel?.('no_feasible_goal');
+        s.active = null;
+      }
+      return null;
+    }
+    const { g, result, facts } = selected;
+    const action = this.actions.find((a) => a.id === result.steps[0]);
+    if (!action) return null;
+    if (s.active && (s.active.goal !== g.id || s.active.action !== action.id)) {
+      s.adapter.cancel?.('replanned');
+      s.active = null;
+    }
+    // Revalidate capability + permission + fresh preconditions immediately before dispatch.
+    const latest = s.adapter.describe();
+    const fresh = { ...s.adapter.observe().facts, ...s.adapter.goalFacts(g.id, g) };
+    const permitted =
+      latest.id === next.id &&
+      latest.environment === next.environment &&
+      latest.capabilities.includes(action.capability) &&
+      matches(fresh, action.pre) &&
+      (!g.initiative || g.initiative !== 'social' || this.behavior.socialAllowed(fresh)) &&
+      s.adapter.authorize(action, g) === true;
+    let reply;
+    if (!permitted) {
+      s.adapter.cancel?.('preflight_denied');
+      reply = { ok: false, reason: 'preflight_denied' };
+    } else {
+      try {
+        reply = s.adapter.execute(action, g);
+      } catch (e) {
+        s.adapter.cancel?.('adapter_exception');
+        reply = { ok: false, reason: 'adapter_exception' };
+      }
+    }
+    const actual = { ...s.adapter.observe().facts, ...s.adapter.goalFacts(g.id, g) };
+    s.facts = { ...s.adapter.observe().facts };
+    const pending = reply?.status === 'running' && permitted;
+    const verified = !pending && reply?.ok === true && matches(actual, action.effects);
+    s.active = pending ? { goal: g.id, action: action.id } : null;
+    const previous = s.previous;
+    s.last = {
+      goal: g.id,
+      action: action.id,
+      plan: result.steps,
+      ok: verified,
+      status: pending ? 'running' : verified ? 'succeeded' : 'failed',
+      reason: pending ? null : verified ? null : (reply?.reason ?? 'unverified_effect'),
+    };
+    if (
+      !pending ||
+      previous?.goal !== g.id ||
+      previous?.action !== action.id ||
+      previous?.status !== 'running'
+    )
+      this.log('action.result', s.last);
+    s.previous = s.last;
+    if (!verified && !pending) {
+      const history = s.failures[g.id] ?? [];
+      const attempts = (history.find((f) => f.action === action.id)?.attempts ?? 0) + 1;
+      const retryAt = now + Math.min(16, 4 * 2 ** (attempts - 1));
+      s.failures[g.id] = [
+        ...history.filter((f) => f.action !== action.id),
+        { action: action.id, until: retryAt, attempts },
+      ];
+      s.cognition.reflect(now, s.last, attempts, retryAt);
+    }
+    if (!pending) {
+      this.behavior.feedback(now, s.last.status);
+      // Only actually dispatched, terminal outcomes; denial, cancellation and running polls are not training data.
+      if (
+        permitted &&
+        !['adapter_exception', 'not_allowed', 'permission_changed', 'preflight_denied'].includes(
+          reply?.reason,
+        )
+      )
+        this.learning.record(next, action, g, now, s.last.status);
+    }
+    if (verified) {
+      s.failures[g.id] = (s.failures[g.id] ?? []).filter((f) => f.action !== action.id);
+      s.cognition.reflect(now, s.last);
+    }
+    if (!pending && matches(actual, g.desired)) {
+      g.status = 'complete';
+      g.reason = null;
+      this.log('goal.complete', { id: g.id, evidence: 'observed' });
+      this.habits.observe(g, next, now);
+    }
+    return clone(s.last);
+  }
+}
+
+// Standalone interactive synthetic demonstration driven by the actual Core.
+class LearningLabBody {
+ constructor(body,healthy=false){this.body=body;this.healthy=healthy;this.evidence=new Map();this.events=[];}
+ describe(){return {id:`lab-${this.body}`,environment:`lab-${this.body}-room`,capabilities:['communication.speech','communication.notification',this.body==='source'?'perception.inspect':'mobility.explore']};}
+ observe(){return {facts:{userNear:true}};}
+ goalFacts(id){return this.evidence.get(id)??{};}
+ authorize(a){return this.describe().capabilities.includes(a.capability);}
+ execute(a,g){const ok=a.id!=='speak'||this.healthy;this.events.push({goal:g.id,action:a.id,ok});if(ok){this.evidence.set(g.id,{...a.effects});return {ok:true};}return {ok:false,reason:'synthetic_channel_fault'};}
+}
+const labById=id=>document.getElementById(id);
+let labCore,labBody,labSnapshot=null,labSurvey,labExplore,labReport,labMode='source',labNext=0,labRestarts=0,labTraining=[];
+function labAdd(label,desired,requires=[]){return labCore.addGoal({label,desired,requires,priority:70});}
+function labFinish(id){for(let i=0;i<30;i++){labCore.tick();if(labCore.goals.find(g=>g.id===id).status==='complete')return;}throw Error('Goal did not complete');}
+function labReset(){labCore=new CompanionCore({id:'one-learning-lab'});labCore.learning.setCrossBody(true);labBody=new LearningLabBody('source');labCore.attach(labBody);labCore.rememberFact('mission','Survey source, explore target, deliver report');labSurvey=labAdd('Survey source',{inspected:true});labFinish(labSurvey);labSnapshot=null;labNext=0;labRestarts=0;labTraining=[];labMode='source';labRender();}
+function labTrain(){if(labMode!=='source'||labSnapshot)return;for(let i=0;i<40;i++){const id=labAdd(`Training message ${i+1}`,{delivered:true},[labSurvey]);labFinish(id);}labExplore=labAdd('Explore destination',{explored:true});labReport=labAdd('Pending report',{delivered:true},[labSurvey,labExplore]);labSnapshot=labCore.snapshot();labTraining=labBody.events.slice();labRender();}
+function labTransfer(mode){if(!labSnapshot)return;labCore=CompanionCore.restore(labSnapshot);if(mode==='no-prior')labCore.learning.clear();labBody=new LearningLabBody('target',mode==='shifted');labCore.attach(labBody);labMode=mode;labNext=0;labRestarts=0;labRender();}
+function labTask(){if(labMode==='source'||labNext>=12)return;if(labNext===0){labFinish(labExplore);labFinish(labReport);}else labFinish(labAdd(`Held-out message ${labNext}`,{delivered:true},[labExplore]));labNext++;labRender();}
+function labRestart(){if(labMode==='source')return;const snapshot=JSON.parse(JSON.stringify(labCore.snapshot()));labCore=CompanionCore.restore(snapshot);labCore.attach(labBody);labRestarts++;labRender();}
+function labRender(){const events=labBody.events,estimate=labCore.learning.estimate(labBody.describe(),labCore.actions.find(a=>a.id==='speak'),labCore.time);labById('lab-mode').textContent=labMode;labById('lab-identity').textContent=labCore.identity.id;labById('lab-memory').textContent=labCore.fact('mission').value;labById('lab-goals').textContent=`${labCore.goals.filter(g=>g.status==='complete').length} / ${labCore.goals.length}`;labById('lab-errors').textContent=String(events.filter(e=>!e.ok).length);labById('lab-estimate').textContent=`speech ×${estimate.multiplier.toFixed(2)} · ${estimate.source} · local ${estimate.evidence.toFixed(1)} · prior ${Number(estimate.priorWeight??0).toFixed(1)}${estimate.probe?' · reconsidering':''}`;labById('lab-count').textContent=`${labNext}/12 evaluation messages · ${labRestarts} state reloads`;labById('lab-pending').textContent=labCore.goals.filter(g=>g.status!=='complete').map(g=>`${g.label} (${g.status})`).join(' · ')||'None';labById('lab-training').textContent=labSnapshot?`${labTraining.filter(e=>!e.ok).length} failed training attempts · ${labTraining.length} total actions`:'Not trained';labById('lab-log').replaceChildren(...events.slice(-16).reverse().map(e=>{const li=document.createElement('li');li.textContent=`${e.goal} · ${e.action} · ${e.ok?'verified success':'failed'}`;li.className=e.ok?'ok':'bad';return li;}));labById('lab-train').disabled=!!labSnapshot;for(const id of ['matched','shifted','no-prior'])labById('lab-'+id).disabled=!labSnapshot;labById('lab-task').disabled=labMode==='source'||labNext>=12;labById('lab-run').disabled=labMode==='source'||labNext>=12;labById('lab-restart').disabled=labMode==='source';}
+function labGuard(fn){try{fn();labById('lab-status').textContent='';}catch(e){labById('lab-status').textContent=e.message;}}
+labById('lab-reset').onclick=()=>labGuard(labReset);labById('lab-train').onclick=()=>labGuard(labTrain);for(const mode of ['matched','shifted','no-prior'])labById('lab-'+mode).onclick=()=>labGuard(()=>labTransfer(mode));labById('lab-task').onclick=()=>labGuard(labTask);labById('lab-run').onclick=()=>labGuard(()=>{while(labNext<12)labTask();});labById('lab-restart').onclick=()=>labGuard(labRestart);labReset();
+// A real browser self-test, opt-in query flag; no fabricated output.
+if(new URLSearchParams(location.search).has('selftest')){try{labTrain();labTransfer('matched');labTask();if(labCore.goals.find(g=>g.id===labReport).status!=='complete')throw Error('pending goal lost');for(let i=0;i<5;i++)labTask();labRestart();while(labNext<12)labTask();const matched=labBody.events.filter(e=>!e.ok).length;labTransfer('no-prior');while(labNext<12)labTask();const cold=labBody.events.filter(e=>!e.ok).length;labTransfer('shifted');while(labNext<12)labTask();if(matched>=cold||labBody.events.at(-1).action!=='speak'||labCore.fact('mission').value!=='Survey source, explore target, deliver report')throw Error('learning/continuity assertion failed');labById('lab-test').textContent=`PASS: matched ${matched}, no-prior ${cold}, shifted recovered speech`; }catch(e){labById('lab-test').textContent=`FAIL: ${e.message}`;}}
+</script></body></html>

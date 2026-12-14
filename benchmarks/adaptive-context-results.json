@@ -1,0 +1,65 @@
+{
+  "scenario": "Synthetic source evidence: ten notification failures; target: same device ID, new environment; action costs notification 1 and alternative speech 1.5; one goal per trial. Source evidence injected, not measured hardware.",
+  "trials": [
+    {
+      "transfer": false,
+      "targetFault": true,
+      "complete": true,
+      "attempts": 2,
+      "failed": 1,
+      "firstAction": "notify",
+      "calls": [
+        {
+          "action": "notify",
+          "ok": false
+        },
+        {
+          "action": "speak",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "transfer": true,
+      "targetFault": true,
+      "complete": true,
+      "attempts": 1,
+      "failed": 0,
+      "firstAction": "speak",
+      "calls": [
+        {
+          "action": "speak",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "transfer": false,
+      "targetFault": false,
+      "complete": true,
+      "attempts": 1,
+      "failed": 0,
+      "firstAction": "notify",
+      "calls": [
+        {
+          "action": "notify",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "transfer": true,
+      "targetFault": false,
+      "complete": true,
+      "attempts": 1,
+      "failed": 0,
+      "firstAction": "speak",
+      "calls": [
+        {
+          "action": "speak",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

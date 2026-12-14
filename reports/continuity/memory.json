@@ -1,0 +1,190 @@
+{
+  "scope": "512 history inspections, isolated Node child per trial; peak RSS includes runtime, module loading and payload read; no Python/browser or external physical device",
+  "platform": "linux",
+  "arch": "x64",
+  "node": "v22.16.0",
+  "rows": [
+    {
+      "rep": 0,
+      "mode": "restart-reacquire",
+      "n": 512,
+      "peakRSSKiB": 45768,
+      "finalHeapUsedBytes": 10955176,
+      "payloadBytes": 67
+    },
+    {
+      "rep": 0,
+      "mode": "event-replay",
+      "n": 512,
+      "peakRSSKiB": 46452,
+      "finalHeapUsedBytes": 11046456,
+      "payloadBytes": 138100
+    },
+    {
+      "rep": 0,
+      "mode": "gzip-event-replay",
+      "n": 512,
+      "peakRSSKiB": 47668,
+      "finalHeapUsedBytes": 10838232,
+      "payloadBytes": 26881
+    },
+    {
+      "rep": 0,
+      "mode": "full-checkpoint",
+      "n": 512,
+      "peakRSSKiB": 39412,
+      "finalHeapUsedBytes": 7582608,
+      "payloadBytes": 351099
+    },
+    {
+      "rep": 0,
+      "mode": "optimized-plain",
+      "n": 512,
+      "peakRSSKiB": 38944,
+      "finalHeapUsedBytes": 8239672,
+      "payloadBytes": 351099
+    },
+    {
+      "rep": 0,
+      "mode": "gzip-checkpoint",
+      "n": 512,
+      "peakRSSKiB": 39148,
+      "finalHeapUsedBytes": 8468496,
+      "payloadBytes": 39812
+    },
+    {
+      "rep": 1,
+      "mode": "gzip-checkpoint",
+      "n": 512,
+      "peakRSSKiB": 38952,
+      "finalHeapUsedBytes": 8460456,
+      "payloadBytes": 39812
+    },
+    {
+      "rep": 1,
+      "mode": "optimized-plain",
+      "n": 512,
+      "peakRSSKiB": 39412,
+      "finalHeapUsedBytes": 8192632,
+      "payloadBytes": 351099
+    },
+    {
+      "rep": 1,
+      "mode": "full-checkpoint",
+      "n": 512,
+      "peakRSSKiB": 39500,
+      "finalHeapUsedBytes": 7624576,
+      "payloadBytes": 351099
+    },
+    {
+      "rep": 1,
+      "mode": "gzip-event-replay",
+      "n": 512,
+      "peakRSSKiB": 48500,
+      "finalHeapUsedBytes": 9141064,
+      "payloadBytes": 26881
+    },
+    {
+      "rep": 1,
+      "mode": "event-replay",
+      "n": 512,
+      "peakRSSKiB": 48080,
+      "finalHeapUsedBytes": 10882000,
+      "payloadBytes": 138100
+    },
+    {
+      "rep": 1,
+      "mode": "restart-reacquire",
+      "n": 512,
+      "peakRSSKiB": 48216,
+      "finalHeapUsedBytes": 11173720,
+      "payloadBytes": 67
+    },
+    {
+      "rep": 2,
+      "mode": "restart-reacquire",
+      "n": 512,
+      "peakRSSKiB": 48000,
+      "finalHeapUsedBytes": 11128224,
+      "payloadBytes": 67
+    },
+    {
+      "rep": 2,
+      "mode": "event-replay",
+      "n": 512,
+      "peakRSSKiB": 47944,
+      "finalHeapUsedBytes": 9079608,
+      "payloadBytes": 138100
+    },
+    {
+      "rep": 2,
+      "mode": "gzip-event-replay",
+      "n": 512,
+      "peakRSSKiB": 48376,
+      "finalHeapUsedBytes": 9152632,
+      "payloadBytes": 26881
+    },
+    {
+      "rep": 2,
+      "mode": "full-checkpoint",
+      "n": 512,
+      "peakRSSKiB": 39296,
+      "finalHeapUsedBytes": 7591912,
+      "payloadBytes": 351099
+    },
+    {
+      "rep": 2,
+      "mode": "optimized-plain",
+      "n": 512,
+      "peakRSSKiB": 38948,
+      "finalHeapUsedBytes": 8198512,
+      "payloadBytes": 351099
+    },
+    {
+      "rep": 2,
+      "mode": "gzip-checkpoint",
+      "n": 512,
+      "peakRSSKiB": 39276,
+      "finalHeapUsedBytes": 8211584,
+      "payloadBytes": 39812
+    }
+  ],
+  "summary": [
+    {
+      "mode": "restart-reacquire",
+      "medianPeakRSSMiB": 46.875,
+      "minPeakRSSMiB": 44.6953125,
+      "maxPeakRSSMiB": 47.0859375
+    },
+    {
+      "mode": "event-replay",
+      "medianPeakRSSMiB": 46.8203125,
+      "minPeakRSSMiB": 45.36328125,
+      "maxPeakRSSMiB": 46.953125
+    },
+    {
+      "mode": "gzip-event-replay",
+      "medianPeakRSSMiB": 47.2421875,
+      "minPeakRSSMiB": 46.55078125,
+      "maxPeakRSSMiB": 47.36328125
+    },
+    {
+      "mode": "full-checkpoint",
+      "medianPeakRSSMiB": 38.48828125,
+      "minPeakRSSMiB": 38.375,
+      "maxPeakRSSMiB": 38.57421875
+    },
+    {
+      "mode": "optimized-plain",
+      "medianPeakRSSMiB": 38.03515625,
+      "minPeakRSSMiB": 38.03125,
+      "maxPeakRSSMiB": 38.48828125
+    },
+    {
+      "mode": "gzip-checkpoint",
+      "medianPeakRSSMiB": 38.23046875,
+      "minPeakRSSMiB": 38.0390625,
+      "maxPeakRSSMiB": 38.35546875
+    }
+  ]
+}

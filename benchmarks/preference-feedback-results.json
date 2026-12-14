@@ -1,0 +1,25 @@
+{
+  "scenario": "Synthetic desktop, healthy channels, user explicitly rates notification +4 and speech -4; same scores, only preference learning toggle differs. No human satisfaction or hardware validation.",
+  "baseline": {
+    "enabled": false,
+    "requested": 20,
+    "completed": 20,
+    "channels": {
+      "speak": 20,
+      "notify": 0,
+      "other": 0
+    },
+    "notificationShare": 0
+  },
+  "adaptive": {
+    "enabled": true,
+    "requested": 20,
+    "completed": 20,
+    "channels": {
+      "speak": 0,
+      "notify": 20,
+      "other": 0
+    },
+    "notificationShare": 1
+  }
+}

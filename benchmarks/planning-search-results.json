@@ -1,0 +1,94 @@
+{
+  "scenario": "Synthetic symbolic goals; unrelated positive writes; identical 512 expansion budget. No physical experiment.",
+  "results": [
+    {
+      "irrelevantActions": 0,
+      "prior": {
+        "steps": [
+          "prepare",
+          "finish"
+        ],
+        "cost": 5,
+        "expanded": 3
+      },
+      "current": {
+        "steps": [
+          "prepare",
+          "finish"
+        ],
+        "cost": 5,
+        "expanded": 3
+      }
+    },
+    {
+      "irrelevantActions": 4,
+      "prior": {
+        "steps": [
+          "prepare",
+          "finish"
+        ],
+        "cost": 5,
+        "expanded": 33
+      },
+      "current": {
+        "steps": [
+          "prepare",
+          "finish"
+        ],
+        "cost": 5,
+        "expanded": 3
+      }
+    },
+    {
+      "irrelevantActions": 8,
+      "prior": {
+        "steps": null,
+        "cost": null,
+        "expanded": 512,
+        "reason": "search_limit"
+      },
+      "current": {
+        "steps": [
+          "prepare",
+          "finish"
+        ],
+        "cost": 5,
+        "expanded": 3
+      }
+    },
+    {
+      "irrelevantActions": 12,
+      "prior": {
+        "steps": null,
+        "cost": null,
+        "expanded": 512,
+        "reason": "search_limit"
+      },
+      "current": {
+        "steps": [
+          "prepare",
+          "finish"
+        ],
+        "cost": 5,
+        "expanded": 3
+      }
+    },
+    {
+      "irrelevantActions": 18,
+      "prior": {
+        "steps": null,
+        "cost": null,
+        "expanded": 512,
+        "reason": "search_limit"
+      },
+      "current": {
+        "steps": [
+          "prepare",
+          "finish"
+        ],
+        "cost": 5,
+        "expanded": 3
+      }
+    }
+  ]
+}

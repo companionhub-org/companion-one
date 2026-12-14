@@ -1,0 +1,10 @@
+node_modules/
+__pycache__/
+*.pyc
+.one-writer.lock
+*.bundle
+one-state*/
+state-*/
+*.jsonl
+.env*
+.DS_Store

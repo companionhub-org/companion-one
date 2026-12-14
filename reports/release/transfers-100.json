@@ -1,0 +1,593 @@
+{
+  "requestedTransfers": 100,
+  "requestedHours": 0,
+  "successfulTransfers": 100,
+  "failedTransfers": 0,
+  "failures": [],
+  "rows": [
+    {
+      "index": 1,
+      "target": "mobile",
+      "ms": 1028.188173
+    },
+    {
+      "index": 2,
+      "target": "arm",
+      "ms": 879.1110699999999
+    },
+    {
+      "index": 3,
+      "target": "drone",
+      "ms": 686.7352799999999
+    },
+    {
+      "index": 4,
+      "target": "desktop",
+      "ms": 741.374163
+    },
+    {
+      "index": 5,
+      "target": "terminal",
+      "ms": 827.3973050000004
+    },
+    {
+      "index": 6,
+      "target": "game",
+      "ms": 698.7444399999995
+    },
+    {
+      "index": 7,
+      "target": "explorer",
+      "ms": 942.7482410000002
+    },
+    {
+      "index": 8,
+      "target": "human",
+      "ms": 840.1822089999996
+    },
+    {
+      "index": 9,
+      "target": "mobile",
+      "ms": 812.7074350000003
+    },
+    {
+      "index": 10,
+      "target": "arm",
+      "ms": 871.0994090000004
+    },
+    {
+      "index": 11,
+      "target": "drone",
+      "ms": 878.9262190000009
+    },
+    {
+      "index": 12,
+      "target": "desktop",
+      "ms": 989.9134849999991
+    },
+    {
+      "index": 13,
+      "target": "terminal",
+      "ms": 824.5100509999993
+    },
+    {
+      "index": 14,
+      "target": "game",
+      "ms": 653.0780639999994
+    },
+    {
+      "index": 15,
+      "target": "explorer",
+      "ms": 827.4800450000002
+    },
+    {
+      "index": 16,
+      "target": "human",
+      "ms": 718.7520039999999
+    },
+    {
+      "index": 17,
+      "target": "mobile",
+      "ms": 625.5208210000001
+    },
+    {
+      "index": 18,
+      "target": "arm",
+      "ms": 838.092768999999
+    },
+    {
+      "index": 19,
+      "target": "drone",
+      "ms": 732.6696240000001
+    },
+    {
+      "index": 20,
+      "target": "desktop",
+      "ms": 726.4618020000016
+    },
+    {
+      "index": 21,
+      "target": "terminal",
+      "ms": 785.0635690000017
+    },
+    {
+      "index": 22,
+      "target": "game",
+      "ms": 834.5890690000015
+    },
+    {
+      "index": 23,
+      "target": "explorer",
+      "ms": 783.7230210000016
+    },
+    {
+      "index": 24,
+      "target": "human",
+      "ms": 762.2456639999982
+    },
+    {
+      "index": 25,
+      "target": "mobile",
+      "ms": 708.3869720000002
+    },
+    {
+      "index": 26,
+      "target": "arm",
+      "ms": 512.6953119999998
+    },
+    {
+      "index": 27,
+      "target": "drone",
+      "ms": 495.68106400000033
+    },
+    {
+      "index": 28,
+      "target": "desktop",
+      "ms": 670.5680009999996
+    },
+    {
+      "index": 29,
+      "target": "terminal",
+      "ms": 519.6998080000012
+    },
+    {
+      "index": 30,
+      "target": "game",
+      "ms": 527.599513000001
+    },
+    {
+      "index": 31,
+      "target": "explorer",
+      "ms": 548.7896839999994
+    },
+    {
+      "index": 32,
+      "target": "human",
+      "ms": 603.377198000002
+    },
+    {
+      "index": 33,
+      "target": "mobile",
+      "ms": 530.8838770000002
+    },
+    {
+      "index": 34,
+      "target": "arm",
+      "ms": 573.2379150000015
+    },
+    {
+      "index": 35,
+      "target": "drone",
+      "ms": 580.8714
+    },
+    {
+      "index": 36,
+      "target": "desktop",
+      "ms": 518.4740160000001
+    },
+    {
+      "index": 37,
+      "target": "terminal",
+      "ms": 494.53633600000103
+    },
+    {
+      "index": 38,
+      "target": "game",
+      "ms": 471.20366699999795
+    },
+    {
+      "index": 39,
+      "target": "explorer",
+      "ms": 492.80848200000037
+    },
+    {
+      "index": 40,
+      "target": "human",
+      "ms": 637.3103149999988
+    },
+    {
+      "index": 41,
+      "target": "mobile",
+      "ms": 517.0671519999996
+    },
+    {
+      "index": 42,
+      "target": "arm",
+      "ms": 472.48714400000244
+    },
+    {
+      "index": 43,
+      "target": "drone",
+      "ms": 491.0627209999984
+    },
+    {
+      "index": 44,
+      "target": "desktop",
+      "ms": 633.5450349999992
+    },
+    {
+      "index": 45,
+      "target": "terminal",
+      "ms": 527.0784669999994
+    },
+    {
+      "index": 46,
+      "target": "game",
+      "ms": 542.182541000002
+    },
+    {
+      "index": 47,
+      "target": "explorer",
+      "ms": 547.4482849999986
+    },
+    {
+      "index": 48,
+      "target": "human",
+      "ms": 540.4082380000036
+    },
+    {
+      "index": 49,
+      "target": "mobile",
+      "ms": 527.1747570000007
+    },
+    {
+      "index": 50,
+      "target": "arm",
+      "ms": 515.8312339999975
+    },
+    {
+      "index": 51,
+      "target": "drone",
+      "ms": 579.4404299999951
+    },
+    {
+      "index": 52,
+      "target": "desktop",
+      "ms": 632.2908820000011
+    },
+    {
+      "index": 53,
+      "target": "terminal",
+      "ms": 579.3175620000038
+    },
+    {
+      "index": 54,
+      "target": "game",
+      "ms": 655.5707000000039
+    },
+    {
+      "index": 55,
+      "target": "explorer",
+      "ms": 679.3725540000014
+    },
+    {
+      "index": 56,
+      "target": "human",
+      "ms": 658.9939809999996
+    },
+    {
+      "index": 57,
+      "target": "mobile",
+      "ms": 763.7337449999977
+    },
+    {
+      "index": 58,
+      "target": "arm",
+      "ms": 643.6947319999963
+    },
+    {
+      "index": 59,
+      "target": "drone",
+      "ms": 534.4645110000056
+    },
+    {
+      "index": 60,
+      "target": "desktop",
+      "ms": 640.7906389999989
+    },
+    {
+      "index": 61,
+      "target": "terminal",
+      "ms": 531.2133400000021
+    },
+    {
+      "index": 62,
+      "target": "game",
+      "ms": 512.6435960000017
+    },
+    {
+      "index": 63,
+      "target": "explorer",
+      "ms": 655.8468310000026
+    },
+    {
+      "index": 64,
+      "target": "human",
+      "ms": 639.2234630000021
+    },
+    {
+      "index": 65,
+      "target": "mobile",
+      "ms": 559.352313000003
+    },
+    {
+      "index": 66,
+      "target": "arm",
+      "ms": 563.0012279999937
+    },
+    {
+      "index": 67,
+      "target": "drone",
+      "ms": 781.1477959999975
+    },
+    {
+      "index": 68,
+      "target": "desktop",
+      "ms": 583.4814729999998
+    },
+    {
+      "index": 69,
+      "target": "terminal",
+      "ms": 535.053949000001
+    },
+    {
+      "index": 70,
+      "target": "game",
+      "ms": 545.0247040000031
+    },
+    {
+      "index": 71,
+      "target": "explorer",
+      "ms": 789.272238000005
+    },
+    {
+      "index": 72,
+      "target": "human",
+      "ms": 679.1267930000031
+    },
+    {
+      "index": 73,
+      "target": "mobile",
+      "ms": 736.4675140000036
+    },
+    {
+      "index": 74,
+      "target": "arm",
+      "ms": 679.4971100000039
+    },
+    {
+      "index": 75,
+      "target": "drone",
+      "ms": 566.0791489999974
+    },
+    {
+      "index": 76,
+      "target": "desktop",
+      "ms": 642.6679890000014
+    },
+    {
+      "index": 77,
+      "target": "terminal",
+      "ms": 577.7830549999999
+    },
+    {
+      "index": 78,
+      "target": "game",
+      "ms": 654.1177019999959
+    },
+    {
+      "index": 79,
+      "target": "explorer",
+      "ms": 655.7993700000006
+    },
+    {
+      "index": 80,
+      "target": "human",
+      "ms": 601.3342419999972
+    },
+    {
+      "index": 81,
+      "target": "mobile",
+      "ms": 613.7947750000021
+    },
+    {
+      "index": 82,
+      "target": "arm",
+      "ms": 695.4159739999959
+    },
+    {
+      "index": 83,
+      "target": "drone",
+      "ms": 535.0685630000007
+    },
+    {
+      "index": 84,
+      "target": "desktop",
+      "ms": 522.9112949999981
+    },
+    {
+      "index": 85,
+      "target": "terminal",
+      "ms": 589.0316789999997
+    },
+    {
+      "index": 86,
+      "target": "game",
+      "ms": 593.5866030000034
+    },
+    {
+      "index": 87,
+      "target": "explorer",
+      "ms": 585.8928379999998
+    },
+    {
+      "index": 88,
+      "target": "human",
+      "ms": 553.697199000002
+    },
+    {
+      "index": 89,
+      "target": "mobile",
+      "ms": 602.8941540000014
+    },
+    {
+      "index": 90,
+      "target": "arm",
+      "ms": 606.8088050000006
+    },
+    {
+      "index": 91,
+      "target": "drone",
+      "ms": 547.6238690000027
+    },
+    {
+      "index": 92,
+      "target": "desktop",
+      "ms": 648.0434939999977
+    },
+    {
+      "index": 93,
+      "target": "terminal",
+      "ms": 580.7433949999977
+    },
+    {
+      "index": 94,
+      "target": "game",
+      "ms": 574.9369759999972
+    },
+    {
+      "index": 95,
+      "target": "explorer",
+      "ms": 547.1452770000033
+    },
+    {
+      "index": 96,
+      "target": "human",
+      "ms": 624.6717199999985
+    },
+    {
+      "index": 97,
+      "target": "mobile",
+      "ms": 626.6969099999988
+    },
+    {
+      "index": 98,
+      "target": "arm",
+      "ms": 708.5452000000005
+    },
+    {
+      "index": 99,
+      "target": "drone",
+      "ms": 885.2033899999951
+    },
+    {
+      "index": 100,
+      "target": "desktop",
+      "ms": 904.0122949999932
+    }
+  ],
+  "restoreEvents": [
+    {
+      "index": 25,
+      "ms": 469.82009800000014
+    },
+    {
+      "index": 50,
+      "ms": 563.1417829999991
+    },
+    {
+      "index": 75,
+      "ms": 592.9816090000022
+    },
+    {
+      "index": 100,
+      "ms": 636.1354730000021
+    }
+  ],
+  "actionChecks": [
+    {
+      "id": "human",
+      "steps": 4,
+      "status": "complete"
+    },
+    {
+      "id": "mobile",
+      "steps": 2,
+      "status": "complete"
+    },
+    {
+      "id": "arm",
+      "steps": 4,
+      "status": "complete"
+    },
+    {
+      "id": "drone",
+      "steps": 2,
+      "status": "complete"
+    },
+    {
+      "id": "desktop",
+      "steps": 2,
+      "status": "complete"
+    },
+    {
+      "id": "terminal",
+      "steps": 2,
+      "status": "complete"
+    },
+    {
+      "id": "game",
+      "steps": 4,
+      "status": "complete"
+    },
+    {
+      "id": "explorer",
+      "steps": 2,
+      "status": "complete"
+    }
+  ],
+  "transferMs": {
+    "n": 100,
+    "min": 471.20366699999795,
+    "median": 625.5208210000001,
+    "p95": 879.1110699999999,
+    "max": 1028.188173
+  },
+  "connectMs": 1055.989371,
+  "restoreMs": {
+    "n": 4,
+    "min": 469.82009800000014,
+    "median": 563.1417829999991,
+    "p95": 636.1354730000021,
+    "max": 636.1354730000021
+  },
+  "cycles": 0,
+  "completedPeriodicGoals": 0,
+  "elapsedSeconds": 73.101190942,
+  "logicalSeconds": 5.5,
+  "peakNodeRSSMiB": 35.44140625,
+  "checkpointBytes": 15124,
+  "platform": "linux",
+  "arch": "x64",
+  "node": "v22.16.0"
+}

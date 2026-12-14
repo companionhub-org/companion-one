@@ -1,0 +1,39 @@
+{
+  "scenario": "20 sequential delivery goals; speech always fails; notification always succeeds",
+  "baseline": {
+    "learning": false,
+    "tasks": 20,
+    "completed": 20,
+    "attempts": 40,
+    "failedDispatches": 20,
+    "notifications": 20,
+    "ticks": 40
+  },
+  "adaptive": {
+    "learning": true,
+    "tasks": 20,
+    "completed": 20,
+    "attempts": 24,
+    "failedDispatches": 4,
+    "notifications": 20,
+    "ticks": 24
+  },
+  "healthyBaseline": {
+    "learning": false,
+    "tasks": 20,
+    "completed": 20,
+    "attempts": 20,
+    "failedDispatches": 0,
+    "notifications": 0,
+    "ticks": 20
+  },
+  "healthyAdaptive": {
+    "learning": true,
+    "tasks": 20,
+    "completed": 20,
+    "attempts": 20,
+    "failedDispatches": 0,
+    "notifications": 0,
+    "ticks": 20
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "scenario": "explicit routines; deterministic logical time, not wall time",
+  "mock": {
+    "scheduled": 1000,
+    "logicalSeconds": 10000.25,
+    "deliveries": 1000,
+    "maxGoals": 1,
+    "retainedGoals": 0,
+    "episodes": 256,
+    "counters": {
+      "complete": 1000,
+      "expired": 0,
+      "cancelled": 0,
+      "missed": 0
+    },
+    "snapshotBytes": 32222
+  },
+  "simulator": {
+    "logicalSeconds": 112.5,
+    "checkpointRestoredAt": 50,
+    "routines": [
+      {
+        "id": "check",
+        "period": 10,
+        "kind": "say",
+        "text": "Check",
+        "environment": null,
+        "enabled": true,
+        "next": 120,
+        "active": null,
+        "counts": {
+          "complete": 11,
+          "expired": 0,
+          "cancelled": 0,
+          "missed": 0
+        },
+        "last": {
+          "goal": "g25",
+          "status": "complete",
+          "time": 110.25
+        }
+      },
+      {
+        "id": "room",
+        "period": 10,
+        "kind": "inspect",
+        "text": null,
+        "environment": "room-b",
+        "enabled": true,
+        "next": 120,
+        "active": null,
+        "counts": {
+          "complete": 11,
+          "expired": 0,
+          "cancelled": 0,
+          "missed": 0
+        },
+        "last": {
+          "goal": "g26",
+          "status": "complete",
+          "time": 111.5
+        }
+      }
+    ],
+    "retainedGoals": 0,
+    "retainedReceipts": 0,
+    "retainedInspectionEvidence": 0
+  }
+}

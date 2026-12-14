@@ -1,0 +1,203 @@
+{
+  "scope": "same host V3 simulated adapters; 5 transfers per mode and size, includes subprocess startup, two durable checkpoint writes and validation; no network",
+  "node": "v22.16.0",
+  "platform": "linux",
+  "arch": "x64",
+  "rows": [
+    {
+      "facts": 32,
+      "goals": 32,
+      "rep": 0,
+      "mode": "old",
+      "target": "terminal",
+      "ms": 947.362165
+    },
+    {
+      "facts": 32,
+      "goals": 32,
+      "rep": 0,
+      "mode": "optimized",
+      "target": "terminal",
+      "ms": 867.8067040000001
+    },
+    {
+      "facts": 32,
+      "goals": 32,
+      "rep": 1,
+      "mode": "optimized",
+      "target": "mobile",
+      "ms": 763.5480220000004
+    },
+    {
+      "facts": 32,
+      "goals": 32,
+      "rep": 1,
+      "mode": "old",
+      "target": "mobile",
+      "ms": 745.312484
+    },
+    {
+      "facts": 32,
+      "goals": 32,
+      "rep": 2,
+      "mode": "old",
+      "target": "terminal",
+      "ms": 797.0468280000005
+    },
+    {
+      "facts": 32,
+      "goals": 32,
+      "rep": 2,
+      "mode": "optimized",
+      "target": "terminal",
+      "ms": 739.1439020000007
+    },
+    {
+      "facts": 32,
+      "goals": 32,
+      "rep": 3,
+      "mode": "optimized",
+      "target": "mobile",
+      "ms": 919.3998300000003
+    },
+    {
+      "facts": 32,
+      "goals": 32,
+      "rep": 3,
+      "mode": "old",
+      "target": "mobile",
+      "ms": 949.4646750000011
+    },
+    {
+      "facts": 32,
+      "goals": 32,
+      "rep": 4,
+      "mode": "old",
+      "target": "terminal",
+      "ms": 1067.8648240000002
+    },
+    {
+      "facts": 32,
+      "goals": 32,
+      "rep": 4,
+      "mode": "optimized",
+      "target": "terminal",
+      "ms": 906.3456109999988
+    },
+    {
+      "facts": 1500,
+      "goals": 2000,
+      "rep": 0,
+      "mode": "old",
+      "target": "terminal",
+      "ms": 882.6471170000004
+    },
+    {
+      "facts": 1500,
+      "goals": 2000,
+      "rep": 0,
+      "mode": "optimized",
+      "target": "terminal",
+      "ms": 913.1342810000006
+    },
+    {
+      "facts": 1500,
+      "goals": 2000,
+      "rep": 1,
+      "mode": "optimized",
+      "target": "mobile",
+      "ms": 913.461143999999
+    },
+    {
+      "facts": 1500,
+      "goals": 2000,
+      "rep": 1,
+      "mode": "old",
+      "target": "mobile",
+      "ms": 762.1266259999993
+    },
+    {
+      "facts": 1500,
+      "goals": 2000,
+      "rep": 2,
+      "mode": "old",
+      "target": "terminal",
+      "ms": 870.5945930000016
+    },
+    {
+      "facts": 1500,
+      "goals": 2000,
+      "rep": 2,
+      "mode": "optimized",
+      "target": "terminal",
+      "ms": 932.3292440000005
+    },
+    {
+      "facts": 1500,
+      "goals": 2000,
+      "rep": 3,
+      "mode": "optimized",
+      "target": "mobile",
+      "ms": 813.7991470000015
+    },
+    {
+      "facts": 1500,
+      "goals": 2000,
+      "rep": 3,
+      "mode": "old",
+      "target": "mobile",
+      "ms": 931.4613720000016
+    },
+    {
+      "facts": 1500,
+      "goals": 2000,
+      "rep": 4,
+      "mode": "old",
+      "target": "terminal",
+      "ms": 772.6050229999964
+    },
+    {
+      "facts": 1500,
+      "goals": 2000,
+      "rep": 4,
+      "mode": "optimized",
+      "target": "terminal",
+      "ms": 883.6524239999999
+    }
+  ],
+  "failures": [],
+  "summary": [
+    {
+      "facts": 32,
+      "mode": "old",
+      "n": 5,
+      "medianMs": 947.362165,
+      "minMs": 745.312484,
+      "maxMs": 1067.8648240000002
+    },
+    {
+      "facts": 32,
+      "mode": "optimized",
+      "n": 5,
+      "medianMs": 867.8067040000001,
+      "minMs": 739.1439020000007,
+      "maxMs": 919.3998300000003
+    },
+    {
+      "facts": 1500,
+      "mode": "old",
+      "n": 5,
+      "medianMs": 870.5945930000016,
+      "minMs": 762.1266259999993,
+      "maxMs": 931.4613720000016
+    },
+    {
+      "facts": 1500,
+      "mode": "optimized",
+      "n": 5,
+      "medianMs": 913.1342810000006,
+      "minMs": 813.7991470000015,
+      "maxMs": 932.3292440000005
+    }
+  ]
+}
